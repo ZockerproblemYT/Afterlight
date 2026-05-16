@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80a78a789fbcf584ab392ca8a1e1a9a8, type: 3}
+  m_Name: Steinspitzhacke
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  itemName: Steinspitzhacke
+  iconMaterial: {fileID: 2100000, guid: 337f7be376442e24caa02ffece9c25c1, type: 2}
+  itemType: 2
+  toolType: 3
+  description: Gut um stein oder ein paar Erze zu bekommen
+  actionHint: Press O to Drop
+  effect: 0
+  effectValue: 0
+  value: 0
+  maxStack: 1
+  isCraftable: 1
+  craftingCategory: 2
+  dropPrefab: {fileID: 5574056434682280140, guid: aa8e47ad3bdbd4443880fd239cbc224e, type: 3}
