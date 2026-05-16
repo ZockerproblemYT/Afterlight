@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea008d139387b244ab24170b08690797, type: 3}
+  m_Name: Kleine Kiste
+  m_EditorClassIdentifier: Assembly-CSharp::StructureDefinition
+  structureName: Kleine Kiste
+  structureType: 9
+  prefab: {fileID: 341072835462093009, guid: 23da66063bee1c24db1c0aa1012007ce, type: 3}
+  previewPrefab: {fileID: 341072835462093009, guid: f4c883d3a1a0829409b731596629bd5c, type: 3}
+  iconMaterial: {fileID: 2100000, guid: b578febb1c652d74ba6cb5ba35dfbd86, type: 2}
+  weightPerUnit: 2
+  tier: 0
+  replaceRefundFactor: 0.5
