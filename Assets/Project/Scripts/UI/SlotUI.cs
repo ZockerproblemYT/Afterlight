@@ -1,0 +1,345 @@
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+
+public class SlotUI : MonoBehaviour,
+    IPointerEnterHandler, IPointerExitHandler,
+    IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler
+{
+    [Header("UI References")]
+    public RawImage itemIcon;
+    public TextMeshProUGUI amountText;
+    [SerializeField] private GameObject highlightObject;
+
+    [Header("Shared Drag Icon (vom UI gesetzt)")]
+    [Tooltip("Wird automatisch vom übergeordneten UI (z. B. FurnaceUI, InventoryUI) gesetzt.")]
+    public RawImage dragIcon;
+
+    [Header("Runtime Data")]
+    public int slotIndex;
+    [HideInInspector] public ISlotContainer slotContainer;
+
+    private static ItemStack draggedStack;
+    private static SlotUI sourceSlot;
+    private static bool isSplitting;
+    private static Canvas canvas;
+
+    [SerializeField] private GameObject selectedHighlight;
+
+    private bool isHovered;
+    public ItemStack Stack => slotContainer?.GetItemStack(slotIndex);
+
+    private PlayerStats cachedPlayerStats;
+    private PlayerController cachedPlayer;
+    private ItemTooltip cachedTooltip;
+
+    private void Awake()
+    {
+        if (canvas == null)
+            canvas = GetComponentInParent<Canvas>();
+
+        // Kein automatisches Finden des DragIcons mehr – es wird extern gesetzt
+        cachedPlayerStats = FindFirstObjectByType<PlayerStats>();
+        cachedPlayer = FindFirstObjectByType<PlayerController>();
+        cachedTooltip = FindFirstObjectByType<ItemTooltip>();
+    }
+
+    private void OnDestroy()
+    {
+        if (dragIcon != null)
+        {
+            dragIcon.gameObject.SetActive(false);
+            dragIcon.texture = null;
+            dragIcon.material = null;
+        }
+    }
+
+    private void Update()
+    {
+        if (!isHovered || Stack?.item == null || Keyboard.current == null)
+            return;
+
+        if (Keyboard.current.eKey.wasPressedThisFrame)
+            ConsumeItem();
+
+        if (Keyboard.current.oKey.wasPressedThisFrame)
+            DropItem();
+    }
+
+    // 🔹 Für UI-Refreshes – keine Events oder NotifyChange
+    public void SetStackSilently(ItemStack newStack)
+    {
+        if (slotContainer == null)
+            return;
+
+        var current = slotContainer.GetItemStack(slotIndex);
+
+        bool changed = (current == null && newStack != null)
+                    || (current != null && !current.Equals(newStack));
+
+        if (changed)
+            slotContainer.SetItemStack(slotIndex, newStack);
+
+        UpdateSlotVisuals();
+    }
+
+    // 🔹 Nur für Spieler-Aktionen (DragDrop, ItemMove)
+    public void SetStack(ItemStack newStack)
+    {
+        if (slotContainer == null) return;
+
+        slotContainer.SetItemStack(slotIndex, newStack);
+        UpdateSlotVisuals();
+        slotContainer.NotifyChange();
+    }
+
+    public void ClearSlot()
+    {
+        if (slotContainer == null) return;
+
+        slotContainer.SetItemStack(slotIndex, null);
+        UpdateSlotVisuals();
+    }
+
+    private void UpdateSlotVisuals()
+    {
+        var stack = Stack;
+        if (stack?.item != null)
+        {
+            itemIcon.texture = stack.item.iconMaterial?.mainTexture;
+            itemIcon.material = stack.item.iconMaterial;
+            itemIcon.enabled = true;
+            amountText.text = stack.amount > 1 ? stack.amount.ToString() : "";
+        }
+        else
+        {
+            itemIcon.enabled = false;
+            itemIcon.texture = null;
+            itemIcon.material = null;
+            amountText.text = "";
+        }
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        isHovered = true;
+        highlightObject?.SetActive(true);
+        if (Stack?.item != null)
+            cachedTooltip?.ShowTooltip(Stack.item);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        isHovered = false;
+        highlightObject?.SetActive(false);
+        cachedTooltip?.HideTooltip();
+    }
+
+    private void ConsumeItem()
+    {
+        if (Stack?.item.itemType != ItemType.Consumable)
+            return;
+
+        cachedPlayerStats?.ApplyEffect(Stack.item.effect, Stack.item.effectValue);
+        Stack.amount--;
+
+        if (Stack.amount <= 0)
+            ClearSlot();
+        else
+            UpdateSlotVisuals();
+
+        slotContainer?.NotifyChange();
+    }
+
+    private void DropItem()
+    {
+        if (Stack?.item?.dropPrefab == null || cachedPlayer == null)
+            return;
+
+        Vector3 dropPos = cachedPlayer.transform.position + cachedPlayer.transform.forward * 1.5f;
+        var drop = Instantiate(Stack.item.dropPrefab, dropPos, Quaternion.identity);
+
+        if (drop.TryGetComponent<Rigidbody>(out var rb))
+            rb.AddForce(cachedPlayer.transform.forward * 2f, ForceMode.Impulse);
+
+        Stack.amount--;
+
+        if (Stack.amount <= 0)
+            ClearSlot();
+        else
+            UpdateSlotVisuals();
+
+        slotContainer?.NotifyChange();
+    }
+
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        Debug.Log($"[DRAG] Begin: slotIndex={slotIndex}, container={(slotContainer != null ? slotContainer.GetType().Name : "null")}");
+
+        if (Stack == null || Stack.item == null)
+        {
+            Debug.LogWarning("[DRAG] ❌ Kein gültiger Stack.");
+            return;
+        }
+
+        if (dragIcon == null)
+        {
+            Debug.LogWarning("[DRAG] ❌ dragIcon ist null. Es wurde kein globales Icon gesetzt!");
+            return;
+        }
+
+        isSplitting = Keyboard.current?.leftShiftKey.isPressed == true;
+        sourceSlot = this;
+
+        if (isSplitting && Stack.amount > 1)
+        {
+            int half = Stack.amount / 2;
+            draggedStack = new ItemStack(Stack.item, half);
+            Stack.amount -= half;
+            UpdateSlotVisuals();
+        }
+        else
+        {
+            draggedStack = new ItemStack(Stack.item, Stack.amount);
+            ClearSlot();
+        }
+
+        SetupDragIcon(draggedStack, eventData);
+        slotContainer?.NotifyChange();
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        UpdateDragPosition(eventData);
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        if (dragIcon != null)
+        {
+            dragIcon.gameObject.SetActive(false);
+            dragIcon.texture = null;
+            dragIcon.material = null;
+            dragIcon.raycastTarget = true;
+        }
+
+        draggedStack = null;
+        sourceSlot = null;
+        isSplitting = false;
+    }
+
+    public void OnDrop(PointerEventData eventData)
+    {
+        if (draggedStack?.item == null || sourceSlot == null || slotContainer == null)
+        {
+            Debug.LogWarning("[DROP] ❌ Ungültiger Drop.");
+            return;
+        }
+
+        if (slotContainer != sourceSlot.slotContainer)
+            HandleCrossContainerDrop();
+        else
+            HandleSameContainerDrop();
+    }
+
+    private void HandleCrossContainerDrop()
+    {
+        var targetStack = slotContainer.GetItemStack(slotIndex);
+
+        if (targetStack == null)
+        {
+            slotContainer.SetItemStack(slotIndex, new ItemStack(draggedStack.item, draggedStack.amount));
+            draggedStack = null;
+        }
+        else if (targetStack.item == draggedStack.item)
+        {
+            int space = targetStack.item.maxStack - targetStack.amount;
+            int merge = Mathf.Min(space, draggedStack.amount);
+            targetStack.amount += merge;
+            draggedStack.amount -= merge;
+        }
+
+        if (draggedStack != null && draggedStack.amount > 0)
+        {
+            sourceSlot.slotContainer.SetItemStack(sourceSlot.slotIndex, new ItemStack(draggedStack.item, draggedStack.amount));
+        }
+
+        draggedStack = null;
+
+        UpdateSlotVisuals();
+        sourceSlot?.UpdateSlotVisuals();
+        slotContainer?.NotifyChange();
+        sourceSlot?.slotContainer?.NotifyChange();
+    }
+
+    private void HandleSameContainerDrop()
+    {
+        var targetStack = Stack;
+
+        if (targetStack == null)
+        {
+            slotContainer.SetItemStack(slotIndex, new ItemStack(draggedStack.item, draggedStack.amount));
+        }
+        else if (targetStack.item == draggedStack.item)
+        {
+            int space = targetStack.item.maxStack - targetStack.amount;
+            int toAdd = Mathf.Min(space, draggedStack.amount);
+            targetStack.amount += toAdd;
+            draggedStack.amount -= toAdd;
+
+            if (draggedStack.amount > 0)
+                sourceSlot.slotContainer.SetItemStack(sourceSlot.slotIndex, new ItemStack(draggedStack.item, draggedStack.amount));
+        }
+        else
+        {
+            var temp = Stack;
+            slotContainer.SetItemStack(slotIndex, draggedStack);
+            sourceSlot.slotContainer.SetItemStack(sourceSlot.slotIndex, temp);
+        }
+
+        draggedStack = null;
+        UpdateSlotVisuals();
+        sourceSlot?.UpdateSlotVisuals();
+        slotContainer.NotifyChange();
+        sourceSlot?.slotContainer?.NotifyChange();
+    }
+
+    private void SetupDragIcon(ItemStack stack, PointerEventData eventData)
+    {
+        dragIcon.texture = stack.item.iconMaterial?.mainTexture;
+        dragIcon.material = stack.item.iconMaterial;
+        dragIcon.enabled = true;
+        dragIcon.gameObject.SetActive(true);
+        dragIcon.raycastTarget = false;
+
+        var text = dragIcon.GetComponentInChildren<TextMeshProUGUI>();
+        if (text != null)
+            text.text = stack.amount > 1 ? stack.amount.ToString() : "";
+
+        dragIcon.transform.SetParent(canvas.transform, false);
+        dragIcon.transform.SetAsLastSibling();
+        UpdateDragPosition(eventData);
+    }
+
+    private void UpdateDragPosition(PointerEventData eventData)
+    {
+        if (dragIcon == null || canvas == null || eventData == null)
+            return;
+
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            canvas.transform as RectTransform,
+            eventData.position,
+            canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera,
+            out Vector2 localPos))
+        {
+            dragIcon.rectTransform.anchoredPosition = localPos + new Vector2(20f, -20f);
+        }
+    }
+
+    public void SetSelected(bool selected)
+    {
+        selectedHighlight?.SetActive(selected);
+    }
+}

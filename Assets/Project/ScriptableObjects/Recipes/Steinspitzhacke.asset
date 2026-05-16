@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9442fa1e05469d548932476f80ad3fb0, type: 3}
+  m_Name: Steinspitzhacke
+  m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  recipeName: Steinspitzhacke
+  outputItem: {fileID: 11400000, guid: ac745805109917c448603cdde5453139, type: 2}
+  outputAmount: 1
+  ingredients:
+  - item: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+    amount: 20
+  - item: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+    amount: 20
+  - item: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+    amount: 15
+  isUnlocked: 1

@@ -1,0 +1,161 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5468754903676829028
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.00000003774895
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      propertyPath: m_Name
+      value: Stein_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -4628633951485320719}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5088803159696099209}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 952480462174515050}
+  m_SourcePrefab: {fileID: 100100000, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+--- !u!1 &5126647021567475765 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+  m_PrefabInstance: {fileID: 5468754903676829028}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-4628633951485320719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5126647021567475765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66cfb3a2a16ec0f4eaf2da3691e83c4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceNode
+  requiredTool: 3
+  drops:
+  - item: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+    minAmount: 15
+    maxAmount: 30
+    chance: 1
+  - item: {fileID: 11400000, guid: 46dd2ef222179ec44b7e9fb9ee328711, type: 2}
+    minAmount: 15
+    maxAmount: 30
+    chance: 1
+  - item: {fileID: 11400000, guid: f6630aa407dfc87418efdb402b1a9f3e, type: 2}
+    minAmount: 15
+    maxAmount: 30
+    chance: 1
+  cooldown: 0
+--- !u!64 &5088803159696099209
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5126647021567475765}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 1588110511326799053, guid: 5355c5d2ce179194687dde6be3644963, type: 3}
+--- !u!136 &952480462174515050
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5126647021567475765}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.02869988
+  m_Height: 0.03
+  m_Direction: 1
+  m_Center: {x: 0.0000029755756, y: 0.01, z: -0.00000052992254}
