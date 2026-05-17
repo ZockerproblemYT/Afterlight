@@ -120,6 +120,10 @@ public class Furnace : MonoBehaviour, ISlotContainer
         }
 
         bool foundInputWithoutOutputSpace = false;
+        bool foundInputWithInsufficientAmount = false;
+        string insufficientInputName = string.Empty;
+        int insufficientRequiredAmount = 0;
+        int insufficientAvailableAmount = 0;
 
         foreach (var candidateRecipe in furnaceRecipes.Where(r => r != null && r.craftingStation == CraftingStation.Furnace))
         {
@@ -133,8 +137,17 @@ public class Furnace : MonoBehaviour, ISlotContainer
             for (int i = 0; i < processSlots.Count; i++)
             {
                 var input = processSlots[i];
-                if (input == null || input.item == null || input.amount < candidateIngredient.amount || !ItemsMatch(input.item, candidateIngredient.item))
+                if (input == null || input.item == null || !ItemsMatch(input.item, candidateIngredient.item))
                     continue;
+
+                if (input.amount < candidateIngredient.amount)
+                {
+                    foundInputWithInsufficientAmount = true;
+                    insufficientInputName = GetItemName(input.item);
+                    insufficientRequiredAmount = candidateIngredient.amount;
+                    insufficientAvailableAmount = input.amount;
+                    continue;
+                }
 
                 if (!CanAddOutputAfterConsuming(i, candidateIngredient.amount, candidateRecipe.outputItem, candidateRecipe.outputAmount))
                 {
@@ -147,6 +160,12 @@ public class Furnace : MonoBehaviour, ISlotContainer
                 inputSlotIndex = i;
                 return true;
             }
+        }
+
+        if (foundInputWithInsufficientAmount)
+        {
+            failureReason = $"zu wenig {insufficientInputName} im Process-Slot ({insufficientAvailableAmount}/{insufficientRequiredAmount})";
+            return false;
         }
 
         failureReason = foundInputWithoutOutputSpace
@@ -254,7 +273,16 @@ public class Furnace : MonoBehaviour, ISlotContainer
         stack = (stack == null || stack.item == null || stack.amount <= 0) ? null : stack;
 
         if (index < fuelSlots.Count)
-            fuelSlots[index] = stack;
+        {
+            if (stack != null && !stack.item.isFuel && TryMoveToProcessSlots(stack))
+            {
+                Debug.Log($"[Furnace] ↪️ {GetItemName(stack.item)} ist kein Brennstoff und wurde in einen Process-Slot gelegt.");
+            }
+            else
+            {
+                fuelSlots[index] = stack;
+            }
+        }
         else
         {
             int adj = index - fuelSlots.Count;
@@ -296,6 +324,8 @@ public class Furnace : MonoBehaviour, ISlotContainer
             return;
         }
 
+        MoveNonFuelOutOfFuelSlots();
+
         if (!TryFindProcessableItem(out _, out _, out _, out string failureReason))
         {
             Debug.Log($"❌ Furnace kann nicht gestartet werden: {failureReason}.");
@@ -305,6 +335,57 @@ public class Furnace : MonoBehaviour, ISlotContainer
         currentTimer = 0f;
         Debug.Log("🔥 Furnace gestartet!");
         isProcessing = true;
+    }
+
+    private bool TryMoveToProcessSlots(ItemStack stack)
+    {
+        if (stack == null || stack.item == null || stack.amount <= 0)
+            return true;
+
+        int remaining = stack.amount;
+        int maxStack = Mathf.Max(1, stack.item.maxStack);
+
+        foreach (var processStack in processSlots)
+        {
+            if (processStack == null || processStack.item == null || !ItemsMatch(processStack.item, stack.item) || processStack.amount >= maxStack)
+                continue;
+
+            int toAdd = Mathf.Min(maxStack - processStack.amount, remaining);
+            processStack.amount += toAdd;
+            remaining -= toAdd;
+
+            if (remaining <= 0)
+                return true;
+        }
+
+        for (int i = 0; i < processSlots.Count; i++)
+        {
+            if (processSlots[i] != null)
+                continue;
+
+            int toAdd = Mathf.Min(maxStack, remaining);
+            processSlots[i] = new ItemStack(stack.item, toAdd);
+            remaining -= toAdd;
+
+            if (remaining <= 0)
+                return true;
+        }
+
+        stack.amount = remaining;
+        return false;
+    }
+
+    private void MoveNonFuelOutOfFuelSlots()
+    {
+        for (int i = 0; i < fuelSlots.Count; i++)
+        {
+            var stack = fuelSlots[i];
+            if (stack == null || stack.item == null || stack.item.isFuel)
+                continue;
+
+            if (TryMoveToProcessSlots(stack))
+                fuelSlots[i] = null;
+        }
     }
 
     private bool ItemsMatch(Item a, Item b)
