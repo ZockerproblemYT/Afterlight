@@ -17,7 +17,7 @@ MonoBehaviour:
   outputAmount: 1
   ingredients:
   - item: {fileID: 11400000, guid: 46dd2ef222179ec44b7e9fb9ee328711, type: 2}
-    amount: 2
+    amount: 1
   isUnlocked: 1
   craftingStation: 3
   processingTime: 5
