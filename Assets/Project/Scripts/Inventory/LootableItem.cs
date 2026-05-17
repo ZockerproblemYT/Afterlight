@@ -106,7 +106,7 @@ public class LootableItem : MonoBehaviour, IInteractable
         nameAmountLabel.alignment = TextAlignmentOptions.Center;
         nameAmountLabel.fontSize = labelFontSize;
         nameAmountLabel.color = Color.white;
-        nameAmountLabel.enableWordWrapping = false;
+        nameAmountLabel.textWrappingMode = TextWrappingModes.NoWrap;
         nameAmountLabel.outlineWidth = 0.25f;
         nameAmountLabel.outlineColor = Color.black;
         nameAmountLabel.raycastTarget = false;
