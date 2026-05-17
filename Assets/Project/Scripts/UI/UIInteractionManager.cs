@@ -64,6 +64,8 @@ public class UIInteractionManager : MonoBehaviour
 
         inventoryStartPos = inventoryPanel.anchoredPosition;
         inventoryStartScale = inventoryPanel.localScale;
+        AutoIncludeInventoryChild("CharacterPanel");
+        AutoIncludeInventoryChild("TabButtons");
 
         foreach (var entry in extraPanels)
         {
@@ -291,6 +293,17 @@ public class UIInteractionManager : MonoBehaviour
             bool shouldBeActive = active && visibleInventoryChildren.Contains(child as RectTransform);
             child.gameObject.SetActive(shouldBeActive);
         }
+    }
+
+    private void AutoIncludeInventoryChild(string childName)
+    {
+        if (inventoryPanel == null)
+            return;
+
+        Transform child = inventoryPanel.Find(childName);
+        RectTransform rect = child as RectTransform;
+        if (rect != null && !visibleInventoryChildren.Contains(rect))
+            visibleInventoryChildren.Add(rect);
     }
 
     private IEnumerator SlideAndScaleInventory(Vector2 fromPos, Vector2 toPos, Vector3 fromScale, Vector3 toScale, System.Action onComplete = null)

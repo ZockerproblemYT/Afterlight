@@ -30,8 +30,48 @@ public class CraftingManager : MonoBehaviour
         currentStation = station;
     }
 
+    public CraftingStation CurrentStation => currentStation;
+
+    public IReadOnlyList<Recipe> GetAllRecipes()
+    {
+        return allRecipes ?? System.Array.Empty<Recipe>();
+    }
+
+    public bool IsRecipeUnlocked(Recipe recipe)
+    {
+        EnsureReferences();
+
+        if (recipe == null)
+            return false;
+
+        return recipe.isUnlocked
+            || (playerBlueprints != null && playerBlueprints.HasUnlocked(recipe))
+            || (playerInventory != null && playerInventory.HasTemporaryBlueprint(recipe));
+    }
+
+    public bool UnlockRecipe(Recipe recipe)
+    {
+        if (recipe == null)
+            return false;
+
+        if (recipe.isUnlocked)
+            return false;
+
+        if (playerBlueprints == null)
+            playerBlueprints = FindAnyObjectByType<PlayerBlueprints>();
+
+        if (playerBlueprints != null)
+            return playerBlueprints.UnlockRecipe(recipe);
+
+        recipe.isUnlocked = true;
+        Debug.Log($"🔓 Rezept freigeschaltet: {recipe.recipeName}");
+        return true;
+    }
+
     public List<Recipe> GetAvailableRecipes()
     {
+        EnsureReferences();
+
         if (allRecipes == null || playerInventory == null)
             return new List<Recipe>();
 
@@ -39,20 +79,18 @@ public class CraftingManager : MonoBehaviour
             .Where(r =>
                 r != null &&
                 r.craftingStation == currentStation &&
-                (r.isUnlocked || (playerBlueprints != null && playerBlueprints.HasUnlocked(r)) || playerInventory.HasTemporaryBlueprint(r)))
+                IsRecipeUnlocked(r))
             .ToList();
     }
 
     public bool CanCraft(Recipe recipe)
     {
+        EnsureReferences();
+
         if (recipe == null || playerInventory == null || recipe.craftingStation != currentStation)
             return false;
 
-        bool unlocked = recipe.isUnlocked
-            || (playerBlueprints != null && playerBlueprints.HasUnlocked(recipe))
-            || playerInventory.HasTemporaryBlueprint(recipe);
-
-        if (!unlocked || recipe.ingredients == null)
+        if (!IsRecipeUnlocked(recipe) || recipe.ingredients == null)
             return false;
 
         foreach (var ing in recipe.ingredients)
@@ -122,6 +160,15 @@ public class CraftingManager : MonoBehaviour
         }
 
         return true;
+    }
+
+    private void EnsureReferences()
+    {
+        if (playerInventory == null)
+            playerInventory = FindAnyObjectByType<Inventory>();
+
+        if (playerBlueprints == null)
+            playerBlueprints = FindAnyObjectByType<PlayerBlueprints>();
     }
 
     private Item CreateCraftedItem(Item output, Item blueprintStats)
