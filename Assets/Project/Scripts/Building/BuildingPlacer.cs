@@ -29,7 +29,14 @@ public class BuildingPlacer : MonoBehaviour
 
     private void Update()
 {
-    if (!IsPlacing || currentGhost == null) return;
+    if (!IsPlacing || currentGhost == null || currentDef == null) return;
+
+    if (playerCamera == null)
+    {
+        Debug.LogError("❌ BuildingPlacer benötigt eine PlayerCamera-Referenz.");
+        CancelPlacement();
+        return;
+    }
 
     // --- Raycast zum Boden / Terrain ---
     Ray ray = useCenterRay
@@ -165,9 +172,15 @@ public class BuildingPlacer : MonoBehaviour
     {
         CancelPlacement();
 
-        if (def == null || def.previewPrefab == null)
+        if (def == null || def.previewPrefab == null || def.prefab == null)
         {
-            Debug.LogWarning("⚠️ Kein gültiger PreviewPrefab gesetzt!");
+            Debug.LogWarning("⚠️ StructureDefinition benötigt Prefab und PreviewPrefab.");
+            return;
+        }
+
+        if (radialInventory == null)
+        {
+            Debug.LogWarning("⚠️ Kein RadialInventory am BuildingPlacer zugewiesen.");
             return;
         }
 
@@ -196,7 +209,7 @@ public class BuildingPlacer : MonoBehaviour
 
     private void PlaceStructure()
 {
-    if (!IsPlacing || currentDef == null || currentGhost == null) return;
+    if (!IsPlacing || currentDef == null || currentGhost == null || radialInventory == null) return;
     if (currentSlotIndex < 0 || currentSlotIndex >= radialInventory.slots.Length)
     {
         Debug.LogWarning("❌ Ungültiger SlotIndex beim Platzieren – Abbruch.");

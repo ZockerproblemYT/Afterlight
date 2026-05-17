@@ -18,9 +18,9 @@ public class CraftingManager : MonoBehaviour
         playerInventory = FindAnyObjectByType<Inventory>();
         playerBlueprints = FindAnyObjectByType<PlayerBlueprints>();
 
-        foreach (var recipe in allRecipes)
+        foreach (var recipe in allRecipes ?? System.Array.Empty<Recipe>())
         {
-            if (recipe.isUnlocked)
+            if (recipe != null && recipe.isUnlocked)
                 Debug.Log("🟢 Standardmäßig freigeschaltet: " + recipe.recipeName);
         }
     }
@@ -32,24 +32,32 @@ public class CraftingManager : MonoBehaviour
 
     public List<Recipe> GetAvailableRecipes()
     {
+        if (allRecipes == null || playerInventory == null)
+            return new List<Recipe>();
+
         return allRecipes
             .Where(r =>
+                r != null &&
                 r.craftingStation == currentStation &&
-                (r.isUnlocked || playerBlueprints.HasUnlocked(r) || playerInventory.HasTemporaryBlueprint(r)))
+                (r.isUnlocked || (playerBlueprints != null && playerBlueprints.HasUnlocked(r)) || playerInventory.HasTemporaryBlueprint(r)))
             .ToList();
     }
 
     public bool CanCraft(Recipe recipe)
     {
-        if (recipe.craftingStation != currentStation)
+        if (recipe == null || playerInventory == null || recipe.craftingStation != currentStation)
             return false;
 
-        if (!(recipe.isUnlocked || playerBlueprints.HasUnlocked(recipe) || playerInventory.HasTemporaryBlueprint(recipe)))
+        bool unlocked = recipe.isUnlocked
+            || (playerBlueprints != null && playerBlueprints.HasUnlocked(recipe))
+            || playerInventory.HasTemporaryBlueprint(recipe);
+
+        if (!unlocked || recipe.ingredients == null)
             return false;
 
         foreach (var ing in recipe.ingredients)
         {
-            if (playerInventory.GetAmountOf(ing.item) < ing.amount)
+            if (ing == null || ing.item == null || playerInventory.GetAmountOf(ing.item) < ing.amount)
                 return false;
         }
 
@@ -60,6 +68,12 @@ public class CraftingManager : MonoBehaviour
     {
         if (!CanCraft(recipe))
             return false;
+
+        if (recipe.outputItem == null)
+        {
+            Debug.LogWarning($"⚠️ Rezept '{recipe.recipeName}' hat kein Output-Item.");
+            return false;
+        }
 
         // Zutaten entfernen
         foreach (var ing in recipe.ingredients)
