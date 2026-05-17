@@ -7,8 +7,11 @@ using System.Runtime.Serialization.Formatters.Binary;
 public class Furnace : MonoBehaviour, ISlotContainer
 {
     [Header("🔥 Furnace Slots")]
-    public List<ItemStack> fuelSlots = new(new ItemStack[3]);
-    public List<ItemStack> processSlots = new(new ItemStack[9]);
+    private const int FuelSlotCount = 3;
+    private const int ProcessSlotCount = 9;
+
+    public List<ItemStack> fuelSlots = new(new ItemStack[FuelSlotCount]);
+    public List<ItemStack> processSlots = new(new ItemStack[ProcessSlotCount]);
 
     [Header("📦 Bekannte Furnace‑Rezepte")]
     public List<Recipe> furnaceRecipes;
@@ -240,7 +243,11 @@ public class Furnace : MonoBehaviour, ISlotContainer
     {
         try
         {
-            var data = new FurnaceSaveData { fuelSlots = fuelSlots, processSlots = processSlots };
+            var data = new FurnaceSaveData
+            {
+                fuelSlots = CreateSaveSlots(fuelSlots),
+                processSlots = CreateSaveSlots(processSlots)
+            };
             string path = Application.persistentDataPath + "/" + saveKey + ".dat";
 
             using FileStream fs = new(path, FileMode.Create);
@@ -252,6 +259,117 @@ public class Furnace : MonoBehaviour, ISlotContainer
         }
     }
 
+
+
+    private List<FurnaceItemStackSaveData> CreateSaveSlots(List<ItemStack> slots)
+    {
+        var saveSlots = new List<FurnaceItemStackSaveData>(slots.Count);
+
+        foreach (var slot in slots)
+        {
+            if (slot?.item == null || slot.amount <= 0)
+            {
+                saveSlots.Add(null);
+                continue;
+            }
+
+            saveSlots.Add(new FurnaceItemStackSaveData
+            {
+                itemId = slot.item.name,
+                amount = slot.amount
+            });
+        }
+
+        return saveSlots;
+    }
+
+    private List<ItemStack> RestoreSlots(List<FurnaceItemStackSaveData> savedSlots, int slotCount)
+    {
+        var restoredSlots = new List<ItemStack>(new ItemStack[slotCount]);
+
+        if (savedSlots == null)
+            return restoredSlots;
+
+        int slotsToRestore = Mathf.Min(savedSlots.Count, slotCount);
+        for (int i = 0; i < slotsToRestore; i++)
+        {
+            var savedSlot = savedSlots[i];
+            if (savedSlot == null || string.IsNullOrWhiteSpace(savedSlot.itemId) || savedSlot.amount <= 0)
+                continue;
+
+            var item = FindItemById(savedSlot.itemId);
+            if (item == null)
+            {
+                Debug.LogWarning($"[Furnace] Gespeichertes Item '{savedSlot.itemId}' konnte nicht gefunden werden.");
+                continue;
+            }
+
+            restoredSlots[i] = new ItemStack(item, savedSlot.amount);
+        }
+
+        return restoredSlots;
+    }
+
+    private Item FindItemById(string itemId)
+    {
+        foreach (var item in GetKnownItems())
+        {
+            if (item != null && (item.name == itemId || item.itemName == itemId))
+                return item;
+        }
+
+        return null;
+    }
+
+    private IEnumerable<Item> GetKnownItems()
+    {
+        var returnedItems = new HashSet<Item>();
+
+        void YieldIfNew(Item item, List<Item> items)
+        {
+            if (item != null && returnedItems.Add(item))
+                items.Add(item);
+        }
+
+        var knownItems = new List<Item>();
+
+        if (furnaceRecipes != null)
+        {
+            foreach (var recipe in furnaceRecipes)
+            {
+                if (recipe == null)
+                    continue;
+
+                YieldIfNew(recipe.outputItem, knownItems);
+
+                if (recipe.ingredients == null)
+                    continue;
+
+                foreach (var ingredient in recipe.ingredients)
+                    YieldIfNew(ingredient?.item, knownItems);
+            }
+        }
+
+        foreach (var slot in fuelSlots)
+            YieldIfNew(slot?.item, knownItems);
+
+        foreach (var slot in processSlots)
+            YieldIfNew(slot?.item, knownItems);
+
+        foreach (var item in Resources.LoadAll<Item>(string.Empty))
+            YieldIfNew(item, knownItems);
+
+#if UNITY_EDITOR
+        foreach (string guid in UnityEditor.AssetDatabase.FindAssets("t:Item"))
+        {
+            string assetPath = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
+            YieldIfNew(UnityEditor.AssetDatabase.LoadAssetAtPath<Item>(assetPath), knownItems);
+        }
+#endif
+
+        return knownItems;
+    }
+
     private void LoadState()
     {
         string path = Application.persistentDataPath + "/" + saveKey + ".dat";
@@ -261,8 +379,8 @@ public class Furnace : MonoBehaviour, ISlotContainer
         {
             using FileStream fs = new(path, FileMode.Open);
             var data = (FurnaceSaveData)new BinaryFormatter().Deserialize(fs);
-            fuelSlots = data.fuelSlots;
-            processSlots = data.processSlots;
+            fuelSlots = RestoreSlots(data.fuelSlots, FuelSlotCount);
+            processSlots = RestoreSlots(data.processSlots, ProcessSlotCount);
         }
         catch (System.Exception ex)
         {
@@ -274,6 +392,13 @@ public class Furnace : MonoBehaviour, ISlotContainer
 [System.Serializable]
 public class FurnaceSaveData
 {
-    public List<ItemStack> fuelSlots;
-    public List<ItemStack> processSlots;
+    public List<FurnaceItemStackSaveData> fuelSlots;
+    public List<FurnaceItemStackSaveData> processSlots;
+}
+
+[System.Serializable]
+public class FurnaceItemStackSaveData
+{
+    public string itemId;
+    public int amount;
 }
