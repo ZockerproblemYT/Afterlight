@@ -20,6 +20,7 @@ public class FurnaceUI : MonoBehaviour
     private readonly List<SlotUI> processSlotUIs = new();
 
     private bool hasInitializedSlots = false;
+    private Furnace slotOwner;
 
     private void Awake()
     {
@@ -34,13 +35,20 @@ public class FurnaceUI : MonoBehaviour
             return;
         }
 
+        bool furnaceChanged = connectedFurnace != furnace;
+
         connectedFurnace = furnace;
         connectedFurnace.RegisterUI(this);
 
-        if (!hasInitializedSlots)
+        if (!hasInitializedSlots || furnaceChanged || slotOwner != connectedFurnace)
         {
             GenerateSlots();
             hasInitializedSlots = true;
+            slotOwner = connectedFurnace;
+        }
+        else
+        {
+            RebindSlots();
         }
 
         UpdateUI();
@@ -90,6 +98,15 @@ public class FurnaceUI : MonoBehaviour
         }
 
         Debug.Log($"[FurnaceUI] Slots generated successfully: Fuel={fuelSlotUIs.Count}, Process={processSlotUIs.Count}");
+    }
+
+    private void RebindSlots()
+    {
+        foreach (var slot in fuelSlotUIs)
+            slot.slotContainer = connectedFurnace;
+
+        foreach (var slot in processSlotUIs)
+            slot.slotContainer = connectedFurnace;
     }
 
     private IEnumerator AssignDragIconDelayed()
