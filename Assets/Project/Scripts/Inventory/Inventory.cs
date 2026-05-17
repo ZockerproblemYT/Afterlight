@@ -48,47 +48,107 @@ public class Inventory : MonoBehaviour, ISlotContainer
 
     public bool AddItem(Item item, int amount = 1, bool preferHotbar = false)
     {
-        int hotbarStart = 0, hotbarEnd = 8;
-        int invStart = 8, invEnd = items.Count;
+        if (item == null || amount <= 0)
+            return false;
 
-        var ranges = preferHotbar && isPlayerInventory
-            ? new List<(int, int)> { (hotbarStart, hotbarEnd), (invStart, invEnd) }
-            : new List<(int, int)> { (invStart, invEnd), (hotbarStart, hotbarEnd) };
+        int maxStack = Mathf.Max(1, item.maxStack);
+        int remaining = amount;
+        var ranges = GetSlotRanges(preferHotbar);
 
         foreach (var (start, end) in ranges)
         {
             for (int i = start; i < end; i++)
             {
-                if (items[i] != null && items[i].item == item && items[i].amount < item.maxStack)
+                if (items[i] != null && items[i].item == item && items[i].amount < maxStack)
+                    remaining -= Mathf.Min(maxStack - items[i].amount, remaining);
+
+                if (remaining <= 0)
+                    break;
+            }
+
+            if (remaining <= 0)
+                break;
+        }
+
+        if (remaining > 0)
+        {
+            foreach (var (start, end) in ranges)
+            {
+                for (int i = start; i < end; i++)
                 {
-                    int space = item.maxStack - items[i].amount;
-                    int toAdd = Mathf.Min(space, amount);
-                    items[i].amount += toAdd;
-                    amount -= toAdd;
-                    if (amount <= 0)
-                    {
-                        NotifyChange();
-                        return true;
-                    }
+                    if (items[i] == null)
+                        remaining -= Mathf.Min(maxStack, remaining);
+
+                    if (remaining <= 0)
+                        break;
                 }
+
+                if (remaining <= 0)
+                    break;
             }
         }
 
+        if (remaining > 0)
+        {
+            Debug.LogWarning($"❌ Kein Platz im Inventar ({name}).");
+            return false;
+        }
+
+        remaining = amount;
+
         foreach (var (start, end) in ranges)
         {
             for (int i = start; i < end; i++)
             {
-                if (items[i] == null)
+                if (items[i] == null || items[i].item != item || items[i].amount >= maxStack)
+                    continue;
+
+                int toAdd = Mathf.Min(maxStack - items[i].amount, remaining);
+                items[i].amount += toAdd;
+                remaining -= toAdd;
+
+                if (remaining <= 0)
                 {
-                    items[i] = new ItemStack(item, amount);
                     NotifyChange();
                     return true;
                 }
             }
         }
 
-        Debug.LogWarning($"❌ Kein Platz im Inventar ({name}).");
+        foreach (var (start, end) in ranges)
+        {
+            for (int i = start; i < end; i++)
+            {
+                if (items[i] != null)
+                    continue;
+
+                int toAdd = Mathf.Min(maxStack, remaining);
+                items[i] = new ItemStack(item, toAdd);
+                remaining -= toAdd;
+
+                if (remaining <= 0)
+                {
+                    NotifyChange();
+                    return true;
+                }
+            }
+        }
+
         return false;
+    }
+
+    private List<(int, int)> GetSlotRanges(bool preferHotbar)
+    {
+        if (!isPlayerInventory)
+            return new List<(int, int)> { (0, items.Count) };
+
+        int hotbarEnd = Mathf.Min(8, items.Count);
+        var hotbarRange = (0, hotbarEnd);
+        var inventoryRange = (hotbarEnd, items.Count);
+
+        return preferHotbar
+            ? new List<(int, int)> { hotbarRange, inventoryRange }
+            : new List<(int, int)> { inventoryRange, hotbarRange };
     }
 
     public int GetAmountOf(Item item) =>
