@@ -94,9 +94,19 @@ public class HarvestPopup : MonoBehaviour
         this.floatDistance = floatDistance;
         this.fadeDuration = fadeDuration;
 
-        text = transform.Find("Text").GetComponent<TMP_Text>();
-        icon = transform.Find("Icon").GetComponent<RawImage>();
+        text = transform.Find("Text")?.GetComponent<TMP_Text>();
+        icon = transform.Find("Icon")?.GetComponent<RawImage>();
         canvasGroup = GetComponent<CanvasGroup>();
+
+        if (canvasGroup == null)
+            canvasGroup = gameObject.AddComponent<CanvasGroup>();
+
+        if (text == null || icon == null)
+        {
+            Debug.LogWarning("⚠️ HarvestPopup benötigt Child-Objekte 'Text' und 'Icon'.");
+            Destroy(gameObject);
+            return;
+        }
 
         if (item.iconMaterial != null)
         {
