@@ -155,14 +155,12 @@ public class SlotUI : MonoBehaviour,
 
     private void DropItem()
     {
-        if (Stack?.item?.dropPrefab == null || cachedPlayer == null)
+        if (Stack?.item == null)
             return;
 
-        Vector3 dropPos = cachedPlayer.transform.position + cachedPlayer.transform.forward * 1.5f;
-        var drop = Instantiate(Stack.item.dropPrefab, dropPos, Quaternion.identity);
-
-        if (drop.TryGetComponent<Rigidbody>(out var rb))
-            rb.AddForce(cachedPlayer.transform.forward * 2f, ForceMode.Impulse);
+        var item = Stack.item;
+        if (!TrySpawnWorldDrop(new ItemStack(item, 1)))
+            return;
 
         Stack.amount--;
 
@@ -223,6 +221,20 @@ public class SlotUI : MonoBehaviour,
             dragIcon.texture = null;
             dragIcon.material = null;
             dragIcon.raycastTarget = true;
+        }
+
+        if (draggedStack?.item != null)
+        {
+            Debug.Log($"[DRAG] Stack außerhalb eines Slots losgelassen: {draggedStack.item.itemName} x{draggedStack.amount}");
+
+            if (TrySpawnWorldDrop(draggedStack))
+            {
+                slotContainer?.NotifyChange();
+            }
+            else
+            {
+                ReturnDraggedStackToSource();
+            }
         }
 
         draggedStack = null;
@@ -304,6 +316,54 @@ public class SlotUI : MonoBehaviour,
         sourceSlot?.UpdateSlotVisuals();
         slotContainer.NotifyChange();
         sourceSlot?.slotContainer?.NotifyChange();
+    }
+
+
+    private bool TrySpawnWorldDrop(ItemStack stack)
+    {
+        if (stack?.item?.dropPrefab == null || cachedPlayer == null)
+        {
+            Debug.LogWarning("[DROP] ❌ Item kann nicht in die Welt gedroppt werden: DropPrefab oder Player fehlt.");
+            return false;
+        }
+
+        int dropAmount = Mathf.Max(1, stack.amount);
+        Vector3 dropPos = cachedPlayer.transform.position + cachedPlayer.transform.forward * 1.5f + Vector3.up * 0.5f;
+        var drop = Instantiate(stack.item.dropPrefab, dropPos, Quaternion.identity);
+
+        if (!drop.TryGetComponent<LootableItem>(out var lootable))
+            lootable = drop.AddComponent<LootableItem>();
+
+        lootable.Initialize(stack.item, dropAmount);
+
+        if (drop.TryGetComponent<Rigidbody>(out var rb))
+            rb.AddForce((cachedPlayer.transform.forward + Vector3.up * 0.25f) * 2f, ForceMode.Impulse);
+
+        return true;
+    }
+
+    private void ReturnDraggedStackToSource()
+    {
+        if (draggedStack?.item == null || sourceSlot?.slotContainer == null)
+            return;
+
+        var sourceStack = sourceSlot.slotContainer.GetItemStack(sourceSlot.slotIndex);
+
+        if (sourceStack == null)
+        {
+            sourceSlot.slotContainer.SetItemStack(sourceSlot.slotIndex, new ItemStack(draggedStack.item, draggedStack.amount));
+        }
+        else if (sourceStack.item == draggedStack.item)
+        {
+            sourceStack.amount += draggedStack.amount;
+        }
+        else
+        {
+            Debug.LogWarning("[DROP] ❌ Konnte Drag-Stack nicht sauber zurücklegen, weil der Quellslot belegt ist.");
+        }
+
+        sourceSlot.UpdateSlotVisuals();
+        sourceSlot.slotContainer.NotifyChange();
     }
 
     private void SetupDragIcon(ItemStack stack, PointerEventData eventData)
