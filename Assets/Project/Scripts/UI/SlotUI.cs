@@ -321,7 +321,7 @@ public class SlotUI : MonoBehaviour,
         }
 
         int dropAmount = Mathf.Max(1, stack.amount);
-        Vector3 dropPos = GetDropPositionUnderPlayer();
+        Vector3 dropPos = GetDropPositionInFrontOfPlayer();
         var drop = Instantiate(stack.item.dropPrefab, dropPos, Quaternion.identity);
 
         if (!drop.TryGetComponent<LootableItem>(out var lootable))
@@ -338,15 +338,21 @@ public class SlotUI : MonoBehaviour,
         return true;
     }
 
-    private Vector3 GetDropPositionUnderPlayer()
+    private Vector3 GetDropPositionInFrontOfPlayer()
     {
         Transform playerTransform = cachedPlayer.transform;
-        Vector3 rayStart = playerTransform.position + Vector3.up * 0.75f;
+        Vector3 forward = Vector3.ProjectOnPlane(playerTransform.forward, Vector3.up).normalized;
 
-        if (Physics.Raycast(rayStart, Vector3.down, out var hit, 3f, ~0, QueryTriggerInteraction.Ignore))
-            return hit.point + Vector3.up * 0.1f;
+        if (forward.sqrMagnitude < 0.001f)
+            forward = playerTransform.forward;
 
-        return playerTransform.position + Vector3.up * 0.1f;
+        Vector3 targetPosition = playerTransform.position + forward * 0.75f;
+        Vector3 rayStart = targetPosition + Vector3.up * 1.25f;
+
+        if (Physics.Raycast(rayStart, Vector3.down, out var hit, 4f, ~0, QueryTriggerInteraction.Ignore))
+            return hit.point + Vector3.up * 0.2f;
+
+        return targetPosition + Vector3.up * 0.2f;
     }
 
     private void ReturnDraggedStackToSource()
