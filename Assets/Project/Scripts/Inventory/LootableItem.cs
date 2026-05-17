@@ -69,7 +69,7 @@ public class LootableItem : MonoBehaviour, IInteractable
 
     private void TryPickup()
     {
-        Inventory inventory = FindAnyObjectByType<Inventory>();
+        Inventory inventory = FindPlayerInventory();
         if (inventory == null || itemData == null || amount <= 0)
             return;
 
@@ -79,18 +79,19 @@ public class LootableItem : MonoBehaviour, IInteractable
 
         Debug.Log($"Item geloott: {GetDisplayText()}");
 
-        InventoryGridUI gridUI = FindFirstObjectByType<InventoryGridUI>(FindObjectsInactive.Include);
-        if (gridUI != null)
+        Destroy(gameObject); // Item verschwindet nach Loot
+    }
+
+    private Inventory FindPlayerInventory()
+    {
+        foreach (var inventory in FindObjectsByType<Inventory>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
-            Debug.Log("Inventory UI wird aktualisiert.");
-            gridUI.RefreshUI(inventory.items);
-        }
-        else
-        {
-            Debug.LogWarning("InventoryGridUI nicht gefunden!");
+            if (inventory.isPlayerInventory)
+                return inventory;
         }
 
-        Destroy(gameObject); // Item verschwindet nach Loot
+        Debug.LogWarning("Spieler-Inventar nicht gefunden!");
+        return null;
     }
 
     private void EnsureLabel()
