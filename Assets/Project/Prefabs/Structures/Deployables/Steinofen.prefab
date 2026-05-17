@@ -239,7 +239,7 @@ MonoBehaviour:
   - actionId: Start Furnace
     label: Press F to start Furnace
     key: 102
-    panelName: Furnace
+    panelName: ""
     onInteract:
       m_PersistentCalls:
         m_Calls:

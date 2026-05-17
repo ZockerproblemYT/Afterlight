@@ -118,7 +118,7 @@ public class PlayerInteractor : MonoBehaviour
         if (UIInteractionManager.Instance?.IsOpen == true)
             return;
 
-        TryActivate("Open");
+        TryActivateOptionForKey(KeyCode.E, "Open");
     }
 
     public void PerformAlternate()
@@ -126,7 +126,24 @@ public class PlayerInteractor : MonoBehaviour
         if (UIInteractionManager.Instance?.IsOpen == true)
             return;
 
-        TryActivate("Alternate");
+        TryActivateOptionForKey(KeyCode.F, "Alternate");
+    }
+
+    private void TryActivateOptionForKey(KeyCode key, string fallbackActionId)
+    {
+        if (currentTarget == null)
+            DetectTarget();
+
+        foreach (var option in currentOptions)
+        {
+            if (option.key == key)
+            {
+                TryActivate(option.actionId);
+                return;
+            }
+        }
+
+        TryActivate(fallbackActionId);
     }
 
     private void TryActivate(string actionId)
