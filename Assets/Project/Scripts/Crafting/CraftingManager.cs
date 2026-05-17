@@ -12,6 +12,7 @@ public class CraftingManager : MonoBehaviour
     private Inventory playerInventory;
     private PlayerBlueprints playerBlueprints;
     private CraftingStation currentStation = CraftingStation.Inventory;
+    private readonly HashSet<Recipe> runtimeUnlockedRecipes = new();
 
     void Start()
     {
@@ -20,7 +21,7 @@ public class CraftingManager : MonoBehaviour
 
         foreach (var recipe in allRecipes ?? System.Array.Empty<Recipe>())
         {
-            if (recipe != null && recipe.isUnlocked)
+            if (recipe != null && recipe.learnedAtStart)
                 Debug.Log("🟢 Standardmäßig freigeschaltet: " + recipe.recipeName);
         }
     }
@@ -44,7 +45,8 @@ public class CraftingManager : MonoBehaviour
         if (recipe == null)
             return false;
 
-        return recipe.isUnlocked
+        return recipe.learnedAtStart
+            || runtimeUnlockedRecipes.Contains(recipe)
             || (playerBlueprints != null && playerBlueprints.HasUnlocked(recipe))
             || (playerInventory != null && playerInventory.HasTemporaryBlueprint(recipe));
     }
@@ -54,7 +56,7 @@ public class CraftingManager : MonoBehaviour
         if (recipe == null)
             return false;
 
-        if (recipe.isUnlocked)
+        if (recipe.learnedAtStart)
             return false;
 
         if (playerBlueprints == null)
@@ -63,9 +65,11 @@ public class CraftingManager : MonoBehaviour
         if (playerBlueprints != null)
             return playerBlueprints.UnlockRecipe(recipe);
 
-        recipe.isUnlocked = true;
-        Debug.Log($"🔓 Rezept freigeschaltet: {recipe.recipeName}");
-        return true;
+        bool added = runtimeUnlockedRecipes.Add(recipe);
+        if (added)
+            Debug.Log($"🔓 Rezept für diese Session freigeschaltet: {recipe.recipeName}");
+
+        return added;
     }
 
     public List<Recipe> GetAvailableRecipes()

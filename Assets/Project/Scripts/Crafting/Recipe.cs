@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "NewRecipe", menuName = "Crafting/Recipe")]
 public class Recipe : ScriptableObject
@@ -24,15 +25,22 @@ public class Recipe : ScriptableObject
     [Tooltip("Liste der Zutaten für dieses Rezept.")]
     public Ingredient[] ingredients;
 
-    [Header("🔓 Freischaltung")]
-    [Tooltip("Ob das Rezept standardmäßig verfügbar ist (z. B. Startrezepte).")]
-    public bool isUnlocked = false;
+    [Header("🔓 Freischaltung & Research")]
+    [FormerlySerializedAs("isUnlocked")]
+    [Tooltip("Ob das Rezept beim Spielstart bereits gelernt ist (z. B. Basisrezepte).")]
+    public bool learnedAtStart = false;
+
+    [Tooltip("Ob ein nicht gelerntes Rezept im Research-Panel auftaucht und dort erforscht werden kann.")]
+    public bool canBeResearched = true;
+
+    [Tooltip("Kategorie, unter der das Rezept im Research-Panel einsortiert wird.")]
+    public ResearchCategory researchCategory = ResearchCategory.Basics;
 
     [Header("🛠 Crafting‑Bedingungen")]
     [Tooltip("Wo dieses Rezept gecraftet werden kann.")]
     public CraftingStation craftingStation = CraftingStation.Inventory;
 
-    [Header("⏱ Verarbeitung (z. B. Schmelzen)")]
+    [Header("⏱ Verarbeitung (z. B. Schmelzen)")]
     [Tooltip("Verarbeitungsdauer in Sekunden (nur relevant bei Furnace etc.)")]
     public float processingTime = 5f;
 }
@@ -44,4 +52,16 @@ public enum CraftingStation
     Workbench,
     Furnace,
     Anvil
+}
+
+public enum ResearchCategory
+{
+    Basics,
+    Tools,
+    Building,
+    CraftingStations,
+    Resources,
+    Weapons,
+    Armor,
+    Other
 }
