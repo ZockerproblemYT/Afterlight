@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Events;
+using TMPro;
 using System.Collections;
 using System.Collections.Generic;
 
@@ -21,6 +23,7 @@ public class FurnaceUI : MonoBehaviour
 
     private bool hasInitializedSlots = false;
     private Furnace slotOwner;
+    private UnityAction processButtonHandler;
 
     private void Awake()
     {
@@ -39,6 +42,7 @@ public class FurnaceUI : MonoBehaviour
 
         connectedFurnace = furnace;
         connectedFurnace.RegisterUI(this);
+        BindProcessButton();
 
         if (!hasInitializedSlots || furnaceChanged || slotOwner != connectedFurnace)
         {
@@ -141,19 +145,72 @@ public class FurnaceUI : MonoBehaviour
 
     private void BindProcessButton()
     {
-        if (processButton == null) return;
+        AutoAssignProcessButton();
 
-        processButton.onClick.AddListener(() =>
+        if (processButton == null)
         {
-            if (connectedFurnace != null)
+            Debug.LogWarning("[FurnaceUI] Process button is not assigned and could not be found automatically.");
+            return;
+        }
+
+        if (processButtonHandler != null)
+            processButton.onClick.RemoveListener(processButtonHandler);
+
+        processButtonHandler = HandleProcessButtonClicked;
+        processButton.onClick.AddListener(processButtonHandler);
+    }
+
+    private void AutoAssignProcessButton()
+    {
+        if (processButton != null)
+            return;
+
+        foreach (var button in GetComponentsInChildren<Button>(true))
+        {
+            if (IsProcessButton(button))
             {
-                connectedFurnace.ManualProcess();
+                processButton = button;
+                return;
             }
-            else
+        }
+
+        foreach (var button in Resources.FindObjectsOfTypeAll<Button>())
+        {
+            if (!button.gameObject.scene.IsValid())
+                continue;
+
+            if (IsProcessButton(button))
             {
-                Debug.LogWarning("[FurnaceUI] Process button clicked but connectedFurnace is null.");
+                processButton = button;
+                return;
             }
-        });
+        }
+    }
+
+    private bool IsProcessButton(Button button)
+    {
+        return button != null &&
+               (button.name.ToLowerInvariant().Contains("fire") || ButtonTextContains(button, "fire"));
+    }
+
+    private bool ButtonTextContains(Button button, string value)
+    {
+        var label = button.GetComponentInChildren<TextMeshProUGUI>(true);
+        return label != null &&
+               !string.IsNullOrEmpty(label.text) &&
+               label.text.ToLowerInvariant().Contains(value);
+    }
+
+    private void HandleProcessButtonClicked()
+    {
+        if (connectedFurnace != null)
+        {
+            connectedFurnace.ManualProcess();
+        }
+        else
+        {
+            Debug.LogWarning("[FurnaceUI] Process button clicked but connectedFurnace is null.");
+        }
     }
 
     public void UpdateUI()
