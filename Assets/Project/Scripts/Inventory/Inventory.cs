@@ -46,7 +46,7 @@ public class Inventory : MonoBehaviour, ISlotContainer
 
     public void NotifyChange() => OnInventoryChanged?.Invoke(items);
 
-    public bool AddItem(Item item, int amount = 1, bool preferHotbar = false)
+    public bool CanAddItem(Item item, int amount = 1, bool preferHotbar = false)
     {
         if (item == null || amount <= 0)
             return false;
@@ -63,38 +63,36 @@ public class Inventory : MonoBehaviour, ISlotContainer
                     remaining -= Mathf.Min(maxStack - items[i].amount, remaining);
 
                 if (remaining <= 0)
-                    break;
+                    return true;
             }
-
-            if (remaining <= 0)
-                break;
         }
 
-        if (remaining > 0)
+        foreach (var (start, end) in ranges)
         {
-            foreach (var (start, end) in ranges)
+            for (int i = start; i < end; i++)
             {
-                for (int i = start; i < end; i++)
-                {
-                    if (items[i] == null)
-                        remaining -= Mathf.Min(maxStack, remaining);
-
-                    if (remaining <= 0)
-                        break;
-                }
+                if (items[i] == null)
+                    remaining -= Mathf.Min(maxStack, remaining);
 
                 if (remaining <= 0)
-                    break;
+                    return true;
             }
         }
 
-        if (remaining > 0)
+        return false;
+    }
+
+    public bool AddItem(Item item, int amount = 1, bool preferHotbar = false)
+    {
+        if (!CanAddItem(item, amount, preferHotbar))
         {
             Debug.LogWarning($"❌ Kein Platz im Inventar ({name}).");
             return false;
         }
 
-        remaining = amount;
+        int maxStack = Mathf.Max(1, item.maxStack);
+        int remaining = amount;
+        var ranges = GetSlotRanges(preferHotbar);
 
         foreach (var (start, end) in ranges)
         {
