@@ -71,20 +71,45 @@ public class ResourceNode : MonoBehaviour
     // --- Drop-Erzeugung (gemeinsam genutzt) ---
     private void HarvestDrops(Inventory inventory, string debugPrefix)
     {
+        if (inventory == null)
+        {
+            Debug.LogWarning($"{debugPrefix}: Kein Inventar gefunden – Harvest abgebrochen.");
+            return;
+        }
+
+        bool shouldStartCooldown = false;
+        HarvestUI harvestUI = FindAnyObjectByType<HarvestUI>();
+
         foreach (var drop in drops)
         {
-            if (drop.item != null && Random.value <= drop.chance)
+            if (drop.item == null)
             {
-                int amount = Random.Range(drop.minAmount, drop.maxAmount + 1);
-                Debug.Log($"{debugPrefix}: {drop.item.name} x{amount}");
-                inventory?.AddItem(drop.item, amount);
-                FindAnyObjectByType<HarvestUI>()?.Show(drop.item, amount);
+                Debug.Log($"{debugPrefix}: Drop ohne Item übersprungen.");
+                continue;
             }
-            else
+
+            shouldStartCooldown = true;
+
+            if (Random.value > drop.chance)
             {
-                Debug.Log($"{debugPrefix}: Kein Drop erhalten ({drop.item?.name})");
+                Debug.Log($"{debugPrefix}: Kein Drop erhalten ({drop.item.name})");
+                continue;
             }
+
+            int amount = Random.Range(drop.minAmount, drop.maxAmount + 1);
+
+            if (!inventory.AddItem(drop.item, amount))
+            {
+                Debug.LogWarning($"{debugPrefix}: Kein Inventarplatz für {drop.item.name} x{amount}.");
+                continue;
+            }
+
+            Debug.Log($"{debugPrefix}: {drop.item.name} x{amount}");
+            harvestUI?.Show(drop.item, amount);
         }
+
+        if (!shouldStartCooldown)
+            return;
 
         canHarvest = false;
         Invoke(nameof(ResetCooldown), cooldown);
