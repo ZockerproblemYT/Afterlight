@@ -64,6 +64,12 @@ public class InventoryToggle : MonoBehaviour
         }
 
         isOpen = true;
+        tabSwitcher?.RefreshCurrentTab();
+    }
+
+    public void SetOpenStateWithoutSwitching(bool open)
+    {
+        isOpen = open;
     }
 
     private void OpenInventoryGrid()
