@@ -167,6 +167,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &4849886
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -292,6 +297,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &8039462
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -419,6 +429,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &11201645
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -546,6 +561,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &27592278
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -853,6 +873,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &30373791
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1837,6 +1862,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &41361280
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -2034,6 +2064,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &47477624
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -2339,6 +2374,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &51942688
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3606,6 +3646,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &60694247
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4517,6 +4562,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &65822594
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5428,6 +5478,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &70634557
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -6337,6 +6392,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &74712435
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -6464,6 +6524,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &83941483
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -6589,6 +6654,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &88308715
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -6714,6 +6784,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &90330527
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -6841,6 +6916,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &93516834
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -7042,6 +7122,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &94439739
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -8307,6 +8392,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &103922184
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -8436,6 +8526,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &110871323
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -9574,6 +9669,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!1 &118418033
 GameObject:
   m_ObjectHideFlags: 0
@@ -9624,6 +9724,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &118418036
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -10533,6 +10638,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &124984909
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -10658,6 +10768,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &127223348
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -10785,6 +10900,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &131600832
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -11934,6 +12054,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &136624534
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -12881,6 +13006,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &144726649
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -13790,6 +13920,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &154408249
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -14631,6 +14766,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &170769997
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -15540,6 +15680,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &190354796
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -15669,6 +15814,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &196202537
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -16580,6 +16730,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &204006132
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -17491,6 +17646,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &206740716
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -18578,6 +18738,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &207734236
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -19393,6 +19558,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &236956633
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -20287,6 +20457,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &239942096
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -20461,6 +20636,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &246344126
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -21616,6 +21796,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &253587223
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -22145,6 +22330,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &267518005
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -23056,6 +23246,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &278012373
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -23965,6 +24160,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &279626381
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -24270,6 +24470,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &282787484
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -25181,6 +25386,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &283632624
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -26092,6 +26302,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &285775751
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -27001,6 +27216,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &287907823
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -27128,6 +27348,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &290464267
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -27747,6 +27972,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &318765396
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -28101,6 +28331,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &331487167
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -28228,6 +28463,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &332297329
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -28353,6 +28593,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &340349295
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -28482,6 +28727,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &348886448
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -29391,6 +29641,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &354408473
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -29518,6 +29773,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &357256869
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -30076,6 +30336,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &374660179
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -31199,6 +31464,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &378739824
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -31324,6 +31594,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &378749187
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -31449,6 +31724,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &380271334
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -31578,6 +31858,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &382752384
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -32487,6 +32772,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &392073649
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -32866,6 +33156,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &402784290
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -33905,6 +34200,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &407847109
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -34032,6 +34332,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &409468360
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -34466,6 +34771,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &411537841
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -35375,6 +35685,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &412261378
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -35504,6 +35819,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &414892671
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -36591,6 +36911,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &419259514
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -36718,6 +37043,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &421125533
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -37206,6 +37536,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &432010673
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -37588,6 +37923,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &446169397
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -38633,6 +38973,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &453115743
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -38868,6 +39213,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &461206540
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -38995,6 +39345,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &469674070
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -39120,6 +39475,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &470518456
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -39247,6 +39607,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &483229776
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -39730,6 +40095,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &488373569
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -39940,6 +40310,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &493666043
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -40849,6 +41224,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &496985589
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -41156,6 +41536,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &514540958
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -42458,6 +42843,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &532554954
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -43367,6 +43757,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &543148814
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -43494,6 +43889,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &556369079
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -43717,6 +44117,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &559932437
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -43844,6 +44249,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &563103170
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -44420,6 +44830,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &594728608
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -44666,6 +45081,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &602681158
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -45575,6 +45995,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &607261557
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -45700,6 +46125,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &608921723
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -45832,6 +46262,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &612159479
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -46743,6 +47178,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &618675220
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -47652,6 +48092,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &621270144
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -47779,6 +48224,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &624509036
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -47904,6 +48354,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &625394696
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -48031,6 +48486,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &625673043
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -48158,6 +48618,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &628038537
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -48283,6 +48748,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &628972590
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -48412,6 +48882,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &629464536
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -49677,6 +50152,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &645812693
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -49980,6 +50460,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &651773357
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -50197,6 +50682,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &661806087
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -50324,6 +50814,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &671916321
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -51233,6 +51728,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &675943457
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -51667,6 +52167,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &694697057
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -52563,6 +53068,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &714550523
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -53587,6 +54097,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &719354013
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -54496,6 +55011,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &721168072
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -54623,6 +55143,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &726533707
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -54750,6 +55275,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &727812392
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -54954,6 +55484,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &745007111
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -55083,6 +55618,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &746497761
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -55994,6 +56534,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &753643695
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -57879,6 +58424,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &762542234
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -58008,6 +58558,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &766711290
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -58917,6 +59472,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &769892685
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -59044,6 +59604,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &772318057
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -59351,6 +59916,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &774976312
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -60260,6 +60830,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &775640710
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -60614,6 +61189,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &778846561
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -60879,6 +61459,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &785751415
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -61788,6 +62373,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &789941226
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -61915,6 +62505,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &805119876
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -62042,6 +62637,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &808691023
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -63030,6 +63630,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &813872665
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -63155,6 +63760,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &819861378
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -63638,6 +64248,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &829508105
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -63765,6 +64380,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &830991334
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -64333,6 +64953,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &841644755
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -64933,6 +65558,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &871911841
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -65045,6 +65675,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &876218349
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -65389,6 +66024,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &880007762
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -66298,6 +66938,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &890108906
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -66491,6 +67136,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &891415406
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -66620,6 +67270,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &892605955
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -67529,6 +68184,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &894086968
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -67654,6 +68314,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &896930824
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -67781,6 +68446,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &903344826
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -67908,6 +68578,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &904199585
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -68125,6 +68800,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &907285683
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -69568,6 +70248,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &928377107
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -69697,6 +70382,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &939651556
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -70714,6 +71404,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &951030662
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -71019,6 +71714,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &968310194
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -71780,6 +72480,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &982413789
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -71983,6 +72688,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &984543898
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -72110,6 +72820,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &990123092
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -72237,6 +72952,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &996210515
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -72364,6 +73084,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &997046523
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -72489,6 +73214,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1000009463
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -72614,6 +73344,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1005973578
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -72921,6 +73656,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1009495676
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -74263,6 +75003,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1025336630
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -75172,6 +75917,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1045976659
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -75472,6 +76222,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1053261958
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -76093,6 +76848,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1090461054
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -76218,6 +76978,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1091741808
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -76343,6 +77108,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1094296018
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -76596,6 +77366,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1096178322
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -77505,6 +78280,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1100819042
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -77738,6 +78518,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1110931544
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -77863,6 +78648,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1111210556
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -77990,6 +78780,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1116088843
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -78899,6 +79694,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1122442904
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -79183,6 +79983,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1141678806
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -80272,6 +81077,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1143515148
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -81497,6 +82307,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1156031073
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -81624,6 +82439,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1168034413
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -81751,6 +82571,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1168411441
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -81878,6 +82703,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1172552556
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -82183,6 +83013,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1175999434
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -83092,6 +83927,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1177383218
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -83217,6 +84057,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1185162171
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -83344,6 +84189,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1185982750
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -84253,6 +85103,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1193206181
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -84378,6 +85233,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1199518083
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -84505,6 +85365,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1201414256
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -85416,6 +86281,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1212798938
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -86580,6 +87450,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1214529476
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -86705,6 +87580,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1218777378
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -87010,6 +87890,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1221203094
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -87137,6 +88022,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1221728003
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -88224,6 +89114,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1239637255
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -88351,6 +89246,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1243104443
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -89172,6 +90072,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1280265580
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -89299,6 +90204,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1281558614
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -89428,6 +90338,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1282420425
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -90470,6 +91385,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1290325674
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -90908,6 +91828,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1303397273
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -91819,6 +92744,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1303598542
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -92980,6 +93910,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1309537426
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -94423,6 +95358,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1352394536
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -94552,6 +95492,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1352857467
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -95461,6 +96406,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1364853794
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -95724,6 +96674,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1371994864
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -95849,6 +96804,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1376645734
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -95976,6 +96936,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1379970474
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -96105,6 +97070,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1382699881
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -97016,6 +97986,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1383070118
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -97927,6 +98902,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1389683892
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -99014,6 +99994,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1409352902
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -99243,6 +100228,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1431179903
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -100330,6 +101320,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1451570280
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -100459,6 +101454,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1452343767
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -101505,6 +102505,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1463139791
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -101632,6 +102637,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1464532369
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -101759,6 +102769,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1465397162
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -101886,6 +102901,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1467677229
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -102011,6 +103031,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1468082273
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -102136,6 +103161,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1483180907
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -102263,6 +103293,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1495063674
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -102390,6 +103425,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1503583214
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -102519,6 +103559,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1504450621
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -103492,6 +104537,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1557395682
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -103619,6 +104669,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1561996525
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -103746,6 +104801,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1566522173
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -104833,6 +105893,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1576869574
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -105494,6 +106559,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1598669602
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -106405,6 +107475,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1600084200
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -107316,6 +108391,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1609692808
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -108606,6 +109686,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1618252666
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -108733,6 +109818,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1620254079
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -109642,6 +110732,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1629372388
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -109828,6 +110923,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1638641354
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -110737,6 +111837,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1642648212
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -111044,6 +112149,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1645403167
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -111953,6 +113063,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1649523198
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -112294,6 +113409,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1655916601
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -112419,6 +113539,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1657162811
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -112548,6 +113673,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1658009507
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -113457,6 +114587,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1658610044
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -113586,6 +114721,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1660706630
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -114495,6 +115635,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1664514847
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -114756,6 +115901,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1670831816
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -115063,6 +116213,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1675846694
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -115974,6 +117129,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1678567071
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -116883,6 +118043,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1687158439
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -117366,6 +118531,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1691869718
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -118027,6 +119197,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1737179978
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -118332,6 +119507,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1755593359
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -118462,6 +119642,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1782694444
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -118767,6 +119952,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1802356651
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -119147,6 +120337,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1828801719
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -119425,6 +120620,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1849090646
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -119730,6 +120930,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1858787909
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -119931,6 +121136,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1866334748
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -120840,6 +122050,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1866950383
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -120965,6 +122180,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1868820919
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -121094,6 +122314,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1874324226
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -122133,63 +123358,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1001 &1888575231
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 5.18
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.00000003774895
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6813949576413665416, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_Name
-      value: Busch_1 (1)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
 --- !u!1 &1888801918
 GameObject:
   m_ObjectHideFlags: 0
@@ -122480,6 +123648,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1892765402
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -123389,6 +124562,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1896413514
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -123516,6 +124694,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1902817703
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -123797,6 +124980,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1929767242
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -123924,6 +125112,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1938019251
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -124051,6 +125244,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1938307619
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -125083,6 +126281,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1947540108
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -125994,6 +127197,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1947739634
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -126903,6 +128111,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1949211127
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -127206,6 +128419,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1979166744
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -127331,6 +128549,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1980734067
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -127535,6 +128758,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &1983975889
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -128622,6 +129850,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &1995417091
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -128747,6 +129980,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1995720404
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -128874,6 +130112,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &1997605565
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -129003,6 +130246,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &2004247924
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -129914,6 +131162,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &2004842740
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -130825,6 +132078,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &2004930011
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -131734,6 +132992,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &2013333480
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -131861,6 +133124,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &2016433969
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -131986,6 +133254,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &2017106001
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -132115,6 +133388,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &2024805571
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -133024,6 +134302,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &2025702927
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -133149,6 +134432,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &2028595680
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -133312,6 +134600,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &2042490121
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -134347,6 +135640,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &2046254362
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -134476,6 +135774,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &2048942019
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -135385,6 +136688,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &2052655454
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -135548,6 +136856,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &2055019263
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -135675,6 +136988,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &2057619794
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -136584,6 +137902,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &2074186168
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -136711,6 +138034,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: d7211cf0cc056b04488918151473c217, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &2079555175
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -137194,6 +138522,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &2092216815
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -137414,6 +138747,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &2095774671
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -137541,6 +138879,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!135 &2097197030
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -137741,6 +139084,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &2103909796
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -138046,6 +139394,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &2119757760
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -138175,6 +139528,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &2121990317
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -139379,6 +140737,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: e46d2e55a26f48f4ba75b6b9b3a89aa3, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!136 &2133918483
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -139508,6 +140871,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LootableItem
   itemData: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+  amount: 1
+  pickupKey: 101
+  nameAmountLabel: {fileID: 0}
+  labelOffset: {x: 0, y: 1.25, z: 0}
+  labelFontSize: 3
 --- !u!64 &2136682346
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -140369,140 +141737,6 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
---- !u!1001 &815532486985134446
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -1707034942432769319, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: cooldown
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3804313794687111329, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: 3804313794687111329, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: 3804313794687111329, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: 3804313794687111329, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 3.0911345
-      objectReference: {fileID: 0}
-    - target: {fileID: 3804313794687111329, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.26
-      objectReference: {fileID: 0}
-    - target: {fileID: 3804313794687111329, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 2.5548713
-      objectReference: {fileID: 0}
-    - target: {fileID: 3804313794687111329, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3804313794687111329, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.00000003774895
-      objectReference: {fileID: 0}
-    - target: {fileID: 3804313794687111329, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3804313794687111329, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3804313794687111329, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3804313794687111329, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3804313794687111329, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4575784291786672667, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: m_Name
-      value: Baum_1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7729986402808961494, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
-      propertyPath: m_ProvidesContacts
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 58fce8eac5ee09f48941493819a19577, type: 3}
---- !u!1001 &1460165711759945193
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 2.86
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 5.18
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.00000003774895
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6186771219438567986, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6813949576413665416, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
-      propertyPath: m_Name
-      value: Busch_1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 2b2f9f3beb631284d8899ba1d4b186ac, type: 3}
 --- !u!1001 &5815980751544109648
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -140598,9 +141832,6 @@ SceneRoots:
   - {fileID: 259877724}
   - {fileID: 761139638}
   - {fileID: 5815980751544109648}
-  - {fileID: 815532486985134446}
-  - {fileID: 1460165711759945193}
-  - {fileID: 1888575231}
   - {fileID: 558379047}
   - {fileID: 596710788}
   - {fileID: 1105992965}
