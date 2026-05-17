@@ -83,7 +83,11 @@ public class PlayerController : MonoBehaviour
 
         if (context.performed && isGrounded)
         {
-            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            Vector3 currentVelocity = rb.linearVelocity;
+            currentVelocity.y = 0f;
+            rb.linearVelocity = currentVelocity;
+
+            rb.AddForce(Vector3.up * jumpForce, ForceMode.VelocityChange);
             isGrounded = false;
             animator?.SetBool("isJumping", true);
         }
@@ -217,15 +221,30 @@ public class PlayerController : MonoBehaviour
     // --- MOVEMENT ---
     private void FixedUpdate()
     {
-        if (IsUIBlocked()) return;
+        if (IsUIBlocked())
+        {
+            StopHorizontalMovement();
+            return;
+        }
 
         float currentSpeed = isCrouching ? crouchSpeed : (isSprinting ? sprintSpeed : walkSpeed);
         Vector3 move = (transform.forward * moveInput.y + transform.right * moveInput.x).normalized;
-        rb.MovePosition(rb.position + move * currentSpeed * Time.fixedDeltaTime);
+        Vector3 velocity = rb.linearVelocity;
+        velocity.x = move.x * currentSpeed;
+        velocity.z = move.z * currentSpeed;
+        rb.linearVelocity = velocity;
 
         bool isMoving = move.magnitude > 0.1f;
         animator?.SetBool("isWalking", isMoving && !isSprinting && !isCrouching);
         animator?.SetBool("isRunning", isMoving && isSprinting && !isCrouching);
+    }
+
+    private void StopHorizontalMovement()
+    {
+        Vector3 velocity = rb.linearVelocity;
+        velocity.x = 0f;
+        velocity.z = 0f;
+        rb.linearVelocity = velocity;
     }
 
     // --- CAMERA ROTATION ---
@@ -244,10 +263,33 @@ public class PlayerController : MonoBehaviour
     // --- GROUND CHECK ---
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.contacts.Length > 0 && collision.contacts[0].normal.y > 0.7f)
+        UpdateGroundedFromCollision(collision);
+    }
+
+    private void OnCollisionStay(Collision collision)
+    {
+        UpdateGroundedFromCollision(collision);
+    }
+
+    private void OnCollisionExit(Collision collision)
+    {
+        if (isGrounded && rb.linearVelocity.y < -0.1f)
         {
-            isGrounded = true;
-            animator?.SetBool("isJumping", false);
+            isGrounded = false;
+            animator?.SetBool("isJumping", true);
+        }
+    }
+
+    private void UpdateGroundedFromCollision(Collision collision)
+    {
+        foreach (ContactPoint contact in collision.contacts)
+        {
+            if (contact.normal.y > 0.7f && rb.linearVelocity.y <= 0.1f)
+            {
+                isGrounded = true;
+                animator?.SetBool("isJumping", false);
+                return;
+            }
         }
     }
 
