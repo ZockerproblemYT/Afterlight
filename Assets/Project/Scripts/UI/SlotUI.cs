@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -6,7 +7,7 @@ using UnityEngine.InputSystem;
 
 public class SlotUI : MonoBehaviour,
     IPointerEnterHandler, IPointerExitHandler,
-    IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler
+    IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler, IPointerClickHandler
 {
     [Header("UI References")]
     public RawImage itemIcon;
@@ -128,6 +129,162 @@ public class SlotUI : MonoBehaviour,
         isHovered = false;
         highlightObject?.SetActive(false);
         cachedTooltip?.HideTooltip();
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData == null || eventData.button != PointerEventData.InputButton.Left)
+            return;
+
+        if (!IsShiftPressed() || draggedStack?.item != null)
+            return;
+
+        TryQuickMoveStack();
+    }
+
+    private bool IsShiftPressed()
+    {
+        if (Keyboard.current == null)
+            return false;
+
+        return Keyboard.current.leftShiftKey.isPressed || Keyboard.current.rightShiftKey.isPressed;
+    }
+
+    private void TryQuickMoveStack()
+    {
+        var sourceStack = Stack;
+        if (sourceStack?.item == null || sourceStack.amount <= 0 || slotContainer == null)
+            return;
+
+        var targetSlots = FindQuickMoveTargetSlots(sourceStack.item);
+        if (targetSlots.Count == 0)
+        {
+            Debug.Log("[QUICK MOVE] Kein Ziel-Container zum Verschieben gefunden.");
+            return;
+        }
+
+        int remaining = sourceStack.amount;
+        int originalAmount = remaining;
+        int maxStack = Mathf.Max(1, sourceStack.item.maxStack);
+        var changedContainers = new HashSet<ISlotContainer>();
+
+        foreach (var targetSlot in targetSlots)
+        {
+            if (remaining <= 0)
+                break;
+
+            var targetStack = targetSlot.Stack;
+            if (targetStack?.item == null || targetStack.item != sourceStack.item || targetStack.amount >= maxStack)
+                continue;
+
+            int toAdd = Mathf.Min(maxStack - targetStack.amount, remaining);
+            targetStack.amount += toAdd;
+            remaining -= toAdd;
+            targetSlot.UpdateSlotVisuals();
+            changedContainers.Add(targetSlot.slotContainer);
+        }
+
+        foreach (var targetSlot in targetSlots)
+        {
+            if (remaining <= 0)
+                break;
+
+            if (targetSlot.Stack?.item != null)
+                continue;
+
+            int toAdd = Mathf.Min(maxStack, remaining);
+            targetSlot.slotContainer.SetItemStack(targetSlot.slotIndex, new ItemStack(sourceStack.item, toAdd));
+            remaining -= toAdd;
+            changedContainers.Add(targetSlot.slotContainer);
+        }
+
+        if (remaining == originalAmount)
+        {
+            Debug.Log("[QUICK MOVE] Kein freier Platz im Ziel-Container.");
+            return;
+        }
+
+        if (remaining <= 0)
+            slotContainer.SetItemStack(slotIndex, null);
+        else
+            sourceStack.amount = remaining;
+
+        UpdateSlotVisuals();
+        changedContainers.Add(slotContainer);
+
+        foreach (var container in changedContainers)
+            container?.NotifyChange();
+
+        Debug.Log($"[QUICK MOVE] {sourceStack.item.itemName} x{originalAmount - remaining} verschoben.");
+    }
+
+    private List<SlotUI> FindQuickMoveTargetSlots(Item item)
+    {
+        var result = new List<SlotUI>();
+        var seenSlots = new HashSet<string>();
+        var allSlots = FindObjectsByType<SlotUI>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+
+        foreach (var slot in allSlots)
+        {
+            if (slot == null || slot == this || slot.slotContainer == null || slot.slotContainer == slotContainer)
+                continue;
+
+            if (!slot.gameObject.activeInHierarchy || !slot.IsValidQuickMoveTarget(item))
+                continue;
+
+            string key = $"{slot.slotContainer.GetHashCode()}:{slot.slotIndex}";
+            if (seenSlots.Add(key))
+                result.Add(slot);
+        }
+
+        result.Sort(CompareQuickMoveTargets);
+        return result;
+    }
+
+    private int CompareQuickMoveTargets(SlotUI a, SlotUI b)
+    {
+        int containerPriority = GetTargetContainerPriority(a.slotContainer).CompareTo(GetTargetContainerPriority(b.slotContainer));
+        if (containerPriority != 0)
+            return containerPriority;
+
+        int stackPriority = GetTargetStackPriority(a).CompareTo(GetTargetStackPriority(b));
+        if (stackPriority != 0)
+            return stackPriority;
+
+        return GetTargetSlotPriority(a).CompareTo(GetTargetSlotPriority(b));
+    }
+
+    private int GetTargetSlotPriority(SlotUI targetSlot)
+    {
+        if (targetSlot.slotContainer is Inventory inventory && inventory.isPlayerInventory)
+            return targetSlot.slotIndex >= 8 ? targetSlot.slotIndex - 8 : 1000 + targetSlot.slotIndex;
+
+        return targetSlot.slotIndex;
+    }
+
+    private int GetTargetContainerPriority(ISlotContainer container)
+    {
+        return container is Inventory inventory && inventory.isPlayerInventory ? 1 : 0;
+    }
+
+    private int GetTargetStackPriority(SlotUI targetSlot)
+    {
+        var targetStack = targetSlot.Stack;
+        return targetStack?.item == Stack?.item ? 0 : 1;
+    }
+
+    private bool IsValidQuickMoveTarget(Item item)
+    {
+        if (item == null)
+            return false;
+
+        if (slotContainer is Furnace furnace)
+        {
+            bool isFuelSlot = slotIndex < furnace.fuelSlots.Count;
+            return item.isFuel == isFuelSlot;
+        }
+
+        return true;
     }
 
     private void ConsumeItem()
