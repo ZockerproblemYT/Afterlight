@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,6 +17,16 @@ public class ResearchPanelUI : MonoBehaviour
     [Tooltip("Wenn aktiv, werden nur Rezepte dieser Station angezeigt.")]
     public bool filterByCraftingStation = false;
     public CraftingStation shownCraftingStation = CraftingStation.Inventory;
+
+    [Tooltip("Wenn aktiv, werden nur Rezepte dieser Research-Kategorie angezeigt.")]
+    public bool filterByResearchCategory = false;
+    public ResearchCategory shownResearchCategory = ResearchCategory.Basics;
+
+    [Tooltip("Wenn aktiv, blendet das Research-Panel Rezepte aus, die weder erforschbar noch bereits gelernt sind.")]
+    public bool hideNonResearchableRecipes = true;
+
+    [Tooltip("Wenn aktiv, werden automatisch Überschriften zwischen den Research-Kategorien eingefügt.")]
+    public bool showCategoryHeaders = true;
 
     [Tooltip("Farbe für bereits gelernte Rezepte.")]
     public Color learnedTint = Color.white;
@@ -61,16 +73,42 @@ public class ResearchPanelUI : MonoBehaviour
         foreach (Transform child in recipeListParent)
             Destroy(child.gameObject);
 
-        foreach (Recipe recipe in craftingManager.GetAllRecipes())
+        ResearchCategory? lastCategory = null;
+        foreach (Recipe recipe in GetVisibleRecipes())
         {
-            if (recipe == null)
-                continue;
-
-            if (filterByCraftingStation && recipe.craftingStation != shownCraftingStation)
-                continue;
+            if (showCategoryHeaders && (!lastCategory.HasValue || lastCategory.Value != recipe.researchCategory))
+            {
+                CreateCategoryHeader(recipe.researchCategory);
+                lastCategory = recipe.researchCategory;
+            }
 
             CreateRecipeIcon(recipe);
         }
+    }
+
+    private IEnumerable<Recipe> GetVisibleRecipes()
+    {
+        return craftingManager.GetAllRecipes()
+            .Where(recipe => recipe != null)
+            .Where(recipe => !filterByCraftingStation || recipe.craftingStation == shownCraftingStation)
+            .Where(recipe => !filterByResearchCategory || recipe.researchCategory == shownResearchCategory)
+            .Where(recipe => !hideNonResearchableRecipes || recipe.canBeResearched || IsLearned(recipe))
+            .OrderBy(recipe => recipe.researchCategory)
+            .ThenBy(recipe => recipe.craftingStation)
+            .ThenBy(recipe => recipe.recipeName);
+    }
+
+    private void CreateCategoryHeader(ResearchCategory category)
+    {
+        GameObject header = new GameObject($"ResearchCategoryHeader_{category}", typeof(RectTransform));
+        header.transform.SetParent(recipeListParent, false);
+
+        TextMeshProUGUI label = header.AddComponent<TextMeshProUGUI>();
+        label.text = FormatCategoryName(category);
+        label.fontSize = 20f;
+        label.fontStyle = FontStyles.Bold;
+        label.color = Color.white;
+        label.raycastTarget = false;
     }
 
     private void CreateRecipeIcon(Recipe recipe)
@@ -97,7 +135,7 @@ public class ResearchPanelUI : MonoBehaviour
         Button button = entry.GetComponent<Button>() ?? entry.GetComponentInChildren<Button>(true);
         if (button != null)
         {
-            button.interactable = unlockOnClick || learned;
+            button.interactable = learned || (unlockOnClick && recipe.canBeResearched);
             button.onClick.RemoveAllListeners();
             button.onClick.AddListener(() => OnRecipeClicked(recipe));
         }
@@ -108,7 +146,7 @@ public class ResearchPanelUI : MonoBehaviour
         if (recipe == null)
             return;
 
-        if (!IsLearned(recipe) && unlockOnClick)
+        if (!IsLearned(recipe) && unlockOnClick && recipe.canBeResearched)
         {
             bool unlocked = false;
 
@@ -134,7 +172,8 @@ public class ResearchPanelUI : MonoBehaviour
             return;
 
         string learnedText = IsLearned(recipe) ? "<color=#00FF00>Gelernt</color>" : "<color=#AAAAAA>Nicht gelernt</color>";
-        string desc = $"{recipe.recipeName}\n{learnedText}\nCrafting-Station: {recipe.craftingStation}\n\n";
+        string researchText = recipe.canBeResearched ? "Erforschbar" : "Nicht erforschbar";
+        string desc = $"{recipe.recipeName}\n{learnedText}\n{researchText}\nKategorie: {FormatCategoryName(recipe.researchCategory)}\nCrafting-Station: {recipe.craftingStation}\n\n";
 
         foreach (var ing in recipe.ingredients ?? System.Array.Empty<Recipe.Ingredient>())
         {
@@ -146,12 +185,30 @@ public class ResearchPanelUI : MonoBehaviour
             desc += $"<color={color}>({owned} / {ing.amount}) {ing.item.itemName}</color>\n";
         }
 
-        recipeTooltip.ShowCustom(desc, "Klicken zum Erforschen");
+        string actionText = !IsLearned(recipe) && recipe.canBeResearched ? "Klicken zum Erforschen" : string.Empty;
+        recipeTooltip.ShowCustom(desc, actionText);
     }
 
     private bool IsLearned(Recipe recipe)
     {
-        return recipe != null && (recipe.isUnlocked || (playerBlueprints != null && playerBlueprints.HasUnlocked(recipe)));
+        if (recipe == null)
+            return false;
+
+        if (craftingManager != null)
+            return craftingManager.IsRecipeUnlocked(recipe);
+
+        return recipe.learnedAtStart || (playerBlueprints != null && playerBlueprints.HasUnlocked(recipe));
+    }
+
+    private string FormatCategoryName(ResearchCategory category)
+    {
+        switch (category)
+        {
+            case ResearchCategory.CraftingStations:
+                return "Crafting-Stationen";
+            default:
+                return category.ToString();
+        }
     }
 
     private void RefreshOpenCraftingUIs()
