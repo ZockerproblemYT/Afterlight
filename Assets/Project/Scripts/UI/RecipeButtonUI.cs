@@ -19,6 +19,7 @@ public class RecipeButtonUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     {
         linkedRecipe = recipe;
         craftingUI = ui;
+        ResetInteractionState();
         label.text = recipe.recipeName;
 
         if (iconImage != null && recipe.outputItem.iconMaterial != null)
@@ -28,9 +29,20 @@ public class RecipeButtonUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         }
     }
 
+    private void OnDisable()
+    {
+        ResetInteractionState();
+    }
+
+    private void ResetInteractionState()
+    {
+        isHovered = false;
+        lastClickTime = 0f;
+    }
+
     void Update()
     {
-        if (isHovered && Input.GetKeyDown(KeyCode.E))
+        if (isHovered && craftingUI != null && craftingUI.isActiveAndEnabled && Input.GetKeyDown(KeyCode.E))
         {
             craftingUI.TryCraft(linkedRecipe);
         }
