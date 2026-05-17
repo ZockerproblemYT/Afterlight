@@ -94,29 +94,9 @@ public class Furnace : MonoBehaviour, ISlotContainer
 
             var ingredient = recipe.ingredients[0];
 
-            // --- Fuel‑Slot Verarbeitung (z. B. Holz → Holzkohle) ---
-            for (int i = 0; i < fuelSlots.Count; i++)
-            {
-                var input = fuelSlots[i];
-                if (input != null && input.item == ingredient.item && input.amount >= ingredient.amount)
-                {
-                    if (!TryAddToOutput(recipe.outputItem, recipe.outputAmount))
-                    {
-                        Debug.LogWarning("⚠️ Kein Platz im Output‑Slot!");
-                        return;
-                    }
-
-                    input.amount -= ingredient.amount;
-                    if (input.amount <= 0) fuelSlots[i] = null;
-
-                    ConsumeFuel();
-                    NotifyChange();
-                    Debug.Log($"🔥 FuelSlot: {ingredient.item.itemName} → {recipe.outputItem.itemName}");
-                    return;
-                }
-            }
-
-            // --- Process‑Slot Verarbeitung (z. B. Erz → Barren) ---
+            // --- Process‑Slot Verarbeitung (z. B. Erz → Barren oder Holz → Holzkohle) ---
+            // Fuel-Slots werden nur als Brennstoff verbraucht. Wenn sie auch als Rezept-Input
+            // dienen, verschwinden Brennstoffe nach wenigen Ticks unerwartet aus dem Ofen.
             for (int i = 0; i < processSlots.Count; i++)
             {
                 var input = processSlots[i];
