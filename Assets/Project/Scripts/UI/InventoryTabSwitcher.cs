@@ -10,6 +10,16 @@ public class InventoryTabSwitcher : MonoBehaviour
     [Header("Tab Content")]
     public GameObject inventoryGrid;
     public GameObject craftingPanel;
+    public GameObject researchPanel;
+
+    [Header("Panels that must stay visible while the inventory is open")]
+    [Tooltip("Optional: CharacterPanel, TabButtons, etc. If empty, common children are found by name automatically.")]
+    public List<GameObject> alwaysVisiblePanels = new();
+
+    [Header("Optional tab buttons")]
+    public Button inventoryTabButton;
+    public Button craftingTabButton;
+    public Button researchTabButton;
 
     [Header("Panels that must stay visible while the inventory is open")]
     [Tooltip("Optional: CharacterPanel, TabButtons, etc. If empty, common children are found by name automatically.")]
@@ -20,13 +30,13 @@ public class InventoryTabSwitcher : MonoBehaviour
     public Button craftingTabButton;
 
     private InventoryToggle toggle;
-    private enum ActiveTab { Inventory, Crafting }
+    private enum ActiveTab { Inventory, Crafting, Research }
     private ActiveTab activeTab = ActiveTab.Inventory;
 
     private void Awake()
     {
         toggle = GetComponent<InventoryToggle>();
-        AutoAssignAlwaysVisiblePanels();
+        AutoAssignInventoryChildren();
     }
 
     private void OnEnable()
@@ -50,6 +60,22 @@ public class InventoryTabSwitcher : MonoBehaviour
         ApplyActiveTab();
 
         Debug.Log("🛠 InventoryTabSwitcher → Crafting-Ansicht aktiviert.");
+    }
+
+    public void ShowResearch()
+    {
+        EnsureInventoryRootOpen();
+
+        if (researchPanel == null)
+        {
+            Debug.LogWarning("⚠️ InventoryTabSwitcher → Kein ResearchPanel zugewiesen. Lege ein ResearchPanel als Child des InventoryPanel an oder weise es im Inspector zu.");
+            return;
+        }
+
+        activeTab = ActiveTab.Research;
+        ApplyActiveTab();
+
+        Debug.Log("🔬 InventoryTabSwitcher → Research-Ansicht aktiviert.");
     }
 
     public void RefreshCurrentTab()
@@ -77,11 +103,16 @@ public class InventoryTabSwitcher : MonoBehaviour
         SetAlwaysVisiblePanels(inventoryPanel == null || inventoryPanel.activeSelf);
 
         bool showInventory = activeTab == ActiveTab.Inventory;
+        bool showCrafting = activeTab == ActiveTab.Crafting;
+        bool showResearch = activeTab == ActiveTab.Research && researchPanel != null;
+
         if (inventoryGrid != null) inventoryGrid.SetActive(showInventory);
-        if (craftingPanel != null) craftingPanel.SetActive(!showInventory);
+        if (craftingPanel != null) craftingPanel.SetActive(showCrafting);
+        if (researchPanel != null) researchPanel.SetActive(showResearch);
 
         SetTabButtonState(inventoryTabButton, showInventory);
-        SetTabButtonState(craftingTabButton, !showInventory);
+        SetTabButtonState(craftingTabButton, showCrafting);
+        SetTabButtonState(researchTabButton, showResearch);
     }
 
     private void SetAlwaysVisiblePanels(bool active)
@@ -104,16 +135,17 @@ public class InventoryTabSwitcher : MonoBehaviour
         button.interactable = !selected;
     }
 
-    private void AutoAssignAlwaysVisiblePanels()
+    private void AutoAssignInventoryChildren()
     {
         if (inventoryPanel == null)
             return;
 
-        AddChildIfFound("CharacterPanel");
-        AddChildIfFound("TabButtons");
+        AddAlwaysVisibleChildIfFound("CharacterPanel");
+        AddAlwaysVisibleChildIfFound("TabButtons");
+        AssignTabContentIfFound("ResearchPanel", ref researchPanel);
     }
 
-    private void AddChildIfFound(string childName)
+    private void AddAlwaysVisibleChildIfFound(string childName)
     {
         Transform child = inventoryPanel.transform.Find(childName);
         if (child == null)
@@ -122,5 +154,15 @@ public class InventoryTabSwitcher : MonoBehaviour
         GameObject childObject = child.gameObject;
         if (!alwaysVisiblePanels.Contains(childObject))
             alwaysVisiblePanels.Add(childObject);
+    }
+
+    private void AssignTabContentIfFound(string childName, ref GameObject panel)
+    {
+        if (panel != null)
+            return;
+
+        Transform child = inventoryPanel.transform.Find(childName);
+        if (child != null)
+            panel = child.gameObject;
     }
 }
