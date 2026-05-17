@@ -21,14 +21,6 @@ public class InventoryTabSwitcher : MonoBehaviour
     public Button craftingTabButton;
     public Button researchTabButton;
 
-    [Header("Panels that must stay visible while the inventory is open")]
-    [Tooltip("Optional: CharacterPanel, TabButtons, etc. If empty, common children are found by name automatically.")]
-    public List<GameObject> alwaysVisiblePanels = new();
-
-    [Header("Optional tab buttons")]
-    public Button inventoryTabButton;
-    public Button craftingTabButton;
-
     private InventoryToggle toggle;
     private enum ActiveTab { Inventory, Crafting, Research }
     private ActiveTab activeTab = ActiveTab.Inventory;
