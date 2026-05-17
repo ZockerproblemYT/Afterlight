@@ -24,7 +24,6 @@ public class PlayerBlueprints : MonoBehaviour
         if (!HasUnlocked(recipe))
         {
             unlockedRecipes.Add(recipe);
-            recipe.isUnlocked = true; // optional für Debug-Zwecke
             Debug.Log($"🔓 Rezept freigeschaltet: {recipe.recipeName}");
             return true;
         }
