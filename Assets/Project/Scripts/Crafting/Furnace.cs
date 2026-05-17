@@ -76,8 +76,15 @@ public class Furnace : MonoBehaviour, ISlotContainer
 
     private void TryProcessItem()
     {
+        if (furnaceRecipes == null || furnaceRecipes.Count == 0)
+        {
+            Debug.LogWarning("⚠️ Keine Furnace-Rezepte zugewiesen – Verarbeitung gestoppt.");
+            isProcessing = false;
+            return;
+        }
+
         // 🔹 alle Furnace‑Rezepte prüfen
-        foreach (var recipe in furnaceRecipes.Where(r => r.craftingStation == CraftingStation.Furnace))
+        foreach (var recipe in furnaceRecipes.Where(r => r != null && r.craftingStation == CraftingStation.Furnace))
         {
             if (recipe.ingredients == null || recipe.ingredients.Length == 0)
                 continue;
@@ -132,6 +139,9 @@ public class Furnace : MonoBehaviour, ISlotContainer
 
     private bool TryAddToOutput(Item outputItem, int amount)
     {
+        if (outputItem == null || amount <= 0)
+            return false;
+
         // zuerst in vorhandene Stacks legen
         foreach (var slot in processSlots)
         {

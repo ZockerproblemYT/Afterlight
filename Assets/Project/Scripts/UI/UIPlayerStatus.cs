@@ -11,8 +11,16 @@ public class UIPlayerStatus : MonoBehaviour
 
     void Update()
     {
-        healthSlider.value = playerStats.currentHealth;
-        hungerSlider.value = playerStats.hunger;
-        thirstSlider.value = playerStats.thirst;
+        if (playerStats == null)
+            return;
+
+        if (healthSlider != null)
+            healthSlider.value = playerStats.currentHealth;
+
+        if (hungerSlider != null)
+            hungerSlider.value = playerStats.hunger;
+
+        if (thirstSlider != null)
+            thirstSlider.value = playerStats.thirst;
     }
 }

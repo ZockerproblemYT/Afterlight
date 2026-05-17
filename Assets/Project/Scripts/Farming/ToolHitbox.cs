@@ -29,8 +29,8 @@ public class ToolHitbox : MonoBehaviour
         else if (animator.GetBool("isPickingUp"))
         {
             ResourceNode node = other.GetComponent<ResourceNode>();
-            if (node != null && node.requiredTool == ResourceToolType.Hand)
-                node.Interact(equipment, inventory);
+            if (node != null && (node.requiredTool == ResourceToolType.Hand || node.requiredTool == ResourceToolType.Any))
+                node.InteractByPlayer(inventory);
         }
     }
 }

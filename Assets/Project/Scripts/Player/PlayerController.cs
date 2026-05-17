@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerInput))]
 [RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(CapsuleCollider))]
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement Settings")]
@@ -43,8 +44,22 @@ public class PlayerController : MonoBehaviour
         animator = GetComponentInChildren<Animator>();
         uiManager = UIInteractionManager.Instance;
 
-        if (cameraTransform == null)
+        if (cameraTransform == null && Camera.main != null)
             cameraTransform = Camera.main.transform;
+
+        if (cameraTransform == null)
+        {
+            Debug.LogError("❌ PlayerController benötigt eine Kamera-Referenz oder eine MainCamera im Scene-Tag.");
+            enabled = false;
+            return;
+        }
+
+        if (rb == null || capsule == null)
+        {
+            Debug.LogError("❌ PlayerController benötigt Rigidbody und CapsuleCollider auf demselben GameObject.");
+            enabled = false;
+            return;
+        }
 
         originalHeight = capsule.height;
     }
@@ -70,7 +85,7 @@ public class PlayerController : MonoBehaviour
         {
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             isGrounded = false;
-            animator.SetBool("isJumping", true);
+            animator?.SetBool("isJumping", true);
         }
     }
 
@@ -82,7 +97,7 @@ public class PlayerController : MonoBehaviour
         {
             isCrouching = !isCrouching;
             capsule.height = isCrouching ? originalHeight * 0.5f : originalHeight;
-            animator.SetBool("isCrouching", isCrouching);
+            animator?.SetBool("isCrouching", isCrouching);
         }
     }
 
@@ -101,9 +116,9 @@ public class PlayerController : MonoBehaviour
         if (IsUIBlocked()) return;
 
         if (context.performed)
-            animator.SetBool("isGathering", true);
+            animator?.SetBool("isGathering", true);
         else if (context.canceled)
-            animator.SetBool("isGathering", false);
+            animator?.SetBool("isGathering", false);
     }
 
     // --- HAND PICKUP ---
@@ -115,13 +130,13 @@ public class PlayerController : MonoBehaviour
         {
             isPickingUpHeld = true;
             pickupTimer = 0f; // Timer zurücksetzen
-            animator.SetBool("isPickingUp", true);
+            animator?.SetBool("isPickingUp", true);
             TryPickupNearbyResource(); // erster Harvest sofort
         }
         else if (context.canceled)
         {
             isPickingUpHeld = false;
-            animator.SetBool("isPickingUp", false);
+            animator?.SetBool("isPickingUp", false);
         }
     }
 
@@ -209,8 +224,8 @@ public class PlayerController : MonoBehaviour
         rb.MovePosition(rb.position + move * currentSpeed * Time.fixedDeltaTime);
 
         bool isMoving = move.magnitude > 0.1f;
-        animator.SetBool("isWalking", isMoving && !isSprinting && !isCrouching);
-        animator.SetBool("isRunning", isMoving && isSprinting && !isCrouching);
+        animator?.SetBool("isWalking", isMoving && !isSprinting && !isCrouching);
+        animator?.SetBool("isRunning", isMoving && isSprinting && !isCrouching);
     }
 
     // --- CAMERA ROTATION ---
@@ -232,7 +247,7 @@ public class PlayerController : MonoBehaviour
         if (collision.contacts.Length > 0 && collision.contacts[0].normal.y > 0.7f)
         {
             isGrounded = true;
-            animator.SetBool("isJumping", false);
+            animator?.SetBool("isJumping", false);
         }
     }
 

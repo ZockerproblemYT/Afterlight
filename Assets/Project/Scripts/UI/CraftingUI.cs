@@ -15,13 +15,20 @@ public class CraftingUI : MonoBehaviour
     {
         inventory = FindAnyObjectByType<Inventory>();
 
+        if (craftingManager == null || craftingManager.allRecipes == null || recipeButtonPrefab == null || recipeListParent == null)
+        {
+            Debug.LogWarning("⚠️ CraftingUI ist nicht vollständig konfiguriert.");
+            return;
+        }
+
         foreach (var recipe in craftingManager.allRecipes)
         {
-            if (!recipe.isUnlocked) continue;
+            if (recipe == null || !recipe.isUnlocked) continue;
 
             GameObject btnObj = Instantiate(recipeButtonPrefab, recipeListParent);
             RecipeButtonUI btn = btnObj.GetComponent<RecipeButtonUI>();
-            btn.Setup(recipe, this);
+            if (btn != null)
+                btn.Setup(recipe, this);
         }
     }
 
@@ -39,7 +46,7 @@ public class CraftingUI : MonoBehaviour
 
     public void TryCraft(Recipe recipe)
     {
-        if (craftingManager.Craft(recipe))
+        if (craftingManager != null && craftingManager.Craft(recipe))
         {
             Debug.Log($"✅ {recipe.recipeName} wurde gecraftet.");
             ShowRecipeTooltip(recipe);
@@ -52,11 +59,13 @@ public class CraftingUI : MonoBehaviour
 
     public void ShowRecipeTooltip(Recipe recipe)
     {
-        if (!recipeTooltip) return;
+        if (!recipeTooltip || recipe == null || inventory == null) return;
 
         string desc = $"{recipe.recipeName}\n\n";
-        foreach (var ing in recipe.ingredients)
+        foreach (var ing in recipe.ingredients ?? System.Array.Empty<Recipe.Ingredient>())
         {
+            if (ing?.item == null) continue;
+
             int owned = inventory.GetAmountOf(ing.item);
             string color = (owned >= ing.amount) ? "#00FF00" : "#FF5555";
             desc += $"<color={color}>({owned} / {ing.amount}) {ing.item.itemName}</color>\n";

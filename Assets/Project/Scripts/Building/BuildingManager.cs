@@ -28,7 +28,7 @@ public class BuildingManager : MonoBehaviour
 
             Debug.Log($"Versuche B‑Menü öffnen – anderes UI offen? {otherUIOpen}, Menü schon offen? {alreadyOpen}");
 
-            if (!otherUIOpen && !alreadyOpen)
+            if (!otherUIOpen && !alreadyOpen && buildingMenu != null)
             {
                 buildingMenu.Open();
                 isMenuOpen = true;
@@ -41,13 +41,13 @@ public class BuildingManager : MonoBehaviour
         }
 
         // Highlight im geöffneten Menü aktualisieren
-        if (Input.GetKey(KeyCode.B) && isMenuOpen)
+        if (Input.GetKey(KeyCode.B) && isMenuOpen && buildingMenu != null)
         {
             buildingMenu.UpdateHighlight();
         }
 
         // Auswahl bestätigen und Menü schließen
-        if (Input.GetKeyUp(KeyCode.B) && isMenuOpen)
+        if (Input.GetKeyUp(KeyCode.B) && isMenuOpen && buildingMenu != null)
         {
             int index = buildingMenu.highlightedIndex;
             buildingMenu.Close();
@@ -55,7 +55,7 @@ public class BuildingManager : MonoBehaviour
 
             Debug.Log($"🔎 Highlighted Slot Index: {index}");
 
-            if (index >= 0 && index < RadialInventory.SLOT_COUNT)
+            if (index >= 0 && index < RadialInventory.SLOT_COUNT && radialInventory != null)
             {
                 var slot = radialInventory.slots[index];
                 if (!slot.IsEmpty && slot.def != null)
@@ -85,7 +85,9 @@ public class BuildingManager : MonoBehaviour
         }
 
         if (selectedSlot >= 0 &&
+            radialInventory != null &&
             selectedSlot < radialInventory.slots.Length &&
+            buildingPlacer != null &&
             buildingPlacer.IsPlacing &&
             radialInventory.slots[selectedSlot].IsEmpty)
         {
