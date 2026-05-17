@@ -68,21 +68,10 @@ public class SlotUI : MonoBehaviour,
             DropItem();
     }
 
-    // 🔹 Für UI-Refreshes – keine Events oder NotifyChange
+    // 🔹 Für UI-Refreshes – nur Anzeige aktualisieren, keine Inventardaten verändern
     public void SetStackSilently(ItemStack newStack)
     {
-        if (slotContainer == null)
-            return;
-
-        var current = slotContainer.GetItemStack(slotIndex);
-
-        bool changed = (current == null && newStack != null)
-                    || (current != null && !current.Equals(newStack));
-
-        if (changed)
-            slotContainer.SetItemStack(slotIndex, newStack);
-
-        UpdateSlotVisuals();
+        UpdateSlotVisuals(newStack);
     }
 
     // 🔹 Nur für Spieler-Aktionen (DragDrop, ItemMove)
@@ -105,7 +94,11 @@ public class SlotUI : MonoBehaviour,
 
     private void UpdateSlotVisuals()
     {
-        var stack = Stack;
+        UpdateSlotVisuals(Stack);
+    }
+
+    private void UpdateSlotVisuals(ItemStack stack)
+    {
         if (stack?.item != null)
         {
             itemIcon.texture = stack.item.iconMaterial?.mainTexture;
