@@ -254,6 +254,13 @@ public class PlayerController : MonoBehaviour
     // 🔹 Prüft global, ob aktuell UI geöffnet ist
     private bool IsUIBlocked()
     {
-        return uiManager != null && uiManager.IsAnyPanelOpen();
+        if (uiManager == null)
+            uiManager = UIInteractionManager.Instance;
+
+        bool panelOpen = uiManager != null && uiManager.IsAnyPanelOpen();
+        bool cursorUIOpen = UICursorHandler.OpenUIPanelCount > 0 ||
+                            (UICursorHandler.Instance != null && UICursorHandler.Instance.IsCursorActive);
+
+        return panelOpen || cursorUIOpen;
     }
 }
