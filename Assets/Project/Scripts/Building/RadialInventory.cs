@@ -160,8 +160,25 @@ public class RadialInventory : MonoBehaviour
         Debug.Log("🚫 Platzierungsmodus abgebrochen.");
     }
 
+    public bool CanAddCrafted(StructureDefinition def)
+    {
+        if (def == null)
+            return false;
+
+        for (int i = 0; i < SLOT_COUNT; i++)
+        {
+            if (slots[i].def == def || slots[i].IsEmpty)
+                return true;
+        }
+
+        return false;
+    }
+
     public bool TryAddCrafted(StructureDefinition def, int amount, Item sourceItem)
     {
+        if (def == null || amount <= 0)
+            return false;
+
         for (int i = 0; i < SLOT_COUNT; i++)
         {
             if (slots[i].def == def)

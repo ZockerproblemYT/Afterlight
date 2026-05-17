@@ -75,26 +75,27 @@ public class CraftingManager : MonoBehaviour
             return false;
         }
 
-        // Zutaten entfernen
-        foreach (var ing in recipe.ingredients)
-        {
-            playerInventory.RemoveItem(ing.item, ing.amount);
-        }
-
         // 🔍 Blueprint mit Stats finden (falls vorhanden)
         Item blueprintStats = playerInventory.FindBlueprintFor(recipe);
 
         // Ergebnis-Item vorbereiten
         Item output = recipe.outputItem;
-        Item craftedItem = Instantiate(output);
+        Item craftedItem = CreateCraftedItem(output, blueprintStats);
 
-        // 🎯 Wenn es ein Blueprint gibt, wende dessen Stat-Multiplikatoren an
-        if (blueprintStats != null && blueprintStats.itemType == ItemType.Blueprint)
+        if (!CanStoreCraftedOutput(craftedItem, recipe.outputAmount))
         {
-            craftedItem.value *= blueprintStats.value > 0 ? blueprintStats.value : 1f; // Beispiel: ökonomischer Wert
-            craftedItem.durabilityMultiplier *= blueprintStats.durabilityMultiplier;
-            craftedItem.damageMultiplier *= blueprintStats.damageMultiplier;
-            craftedItem.speedMultiplier *= blueprintStats.speedMultiplier;
+            Debug.LogWarning($"⚠️ Nicht genug Platz für '{recipe.recipeName}' – Crafting abgebrochen, Zutaten bleiben erhalten.");
+
+            if (craftedItem != output)
+                Destroy(craftedItem);
+
+            return false;
+        }
+
+        // Zutaten erst entfernen, nachdem Ziel-Inventar/Radialmenü geprüft wurde
+        foreach (var ing in recipe.ingredients)
+        {
+            playerInventory.RemoveItem(ing.item, ing.amount);
         }
 
         // 🏗 Spezialfall: Building-Struktur
@@ -115,14 +116,39 @@ public class CraftingManager : MonoBehaviour
         else
         {
             // 🧺 Normales Item ins Inventar legen
-            for (int i = 0; i < recipe.outputAmount; i++)
-            {
-                playerInventory.AddItem(craftedItem, 1, preferHotbar: true);
-            }
+            playerInventory.AddItem(craftedItem, recipe.outputAmount, preferHotbar: true);
 
             Debug.Log($"✅ {craftedItem.itemName} x{recipe.outputAmount} gecraftet.");
         }
 
         return true;
     }
+
+    private Item CreateCraftedItem(Item output, Item blueprintStats)
+    {
+        if (blueprintStats == null || blueprintStats.itemType != ItemType.Blueprint)
+            return output;
+
+        Item craftedItem = Instantiate(output);
+        craftedItem.value *= blueprintStats.value > 0 ? blueprintStats.value : 1f;
+        craftedItem.durabilityMultiplier *= blueprintStats.durabilityMultiplier;
+        craftedItem.damageMultiplier *= blueprintStats.damageMultiplier;
+        craftedItem.speedMultiplier *= blueprintStats.speedMultiplier;
+
+        return craftedItem;
+    }
+
+    private bool CanStoreCraftedOutput(Item craftedItem, int amount)
+    {
+        if (craftedItem == null || amount <= 0 || playerInventory == null)
+            return false;
+
+        if (craftedItem.buildingDefinition != null &&
+            radialInventory != null &&
+            radialInventory.CanAddCrafted(craftedItem.buildingDefinition))
+            return true;
+
+        return playerInventory.CanAddItem(craftedItem, amount, preferHotbar: true);
+    }
+
 }
