@@ -71,14 +71,16 @@ public class HotbarUI : MonoBehaviour
 
         for (int i = 0; i < slotCount; i++)
         {
-            GameObject obj = Instantiate(hotbarSlotPrefab, transform);
-            SlotUI slot = obj.GetComponent<SlotUI>();
+            SlotUI slot = SlotUIFactory.Create(
+                hotbarSlotPrefab,
+                transform,
+                i,
+                inventory,
+                dragIcon,
+                inventory.items[i]);
 
-            slot.slotIndex = i;
-            slot.slotContainer = inventory;
-            slot.dragIcon = dragIcon;
-
-            slots.Add(slot);
+            if (slot != null)
+                slots.Add(slot);
         }
     }
 
@@ -86,11 +88,7 @@ public class HotbarUI : MonoBehaviour
     {
         if (slots.Count == 0) return;
 
-        for (int i = 0; i < slots.Count; i++)
-        {
-            ItemStack stack = (i < items.Count) ? items[i] : null;
-            slots[i].SetStackSilently(stack);
-        }
+        SlotUIFactory.Refresh(slots, inventory);
     }
 
     public void SetSlot(int index, ItemStack stack)
