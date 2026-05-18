@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Eisenaxt
   m_EditorClassIdentifier: Assembly-CSharp::Recipe
   recipeName: Eisenaxt
-  outputItem: {fileID: 11400000, guid: 5adf260e2a85e674eac216dfac1fc7c3, type: 2}
+  outputItem: {fileID: 11400000, guid: 9684981e2f98b64418811721856b9f69, type: 2}
   outputAmount: 1
   ingredients:
   - item: {fileID: 11400000, guid: 72214ffc32cb9e345ba8df9d3278a5a3, type: 2}
