@@ -84,15 +84,17 @@ public class InventoryGridUI : MonoBehaviour
 
         for (int i = 0; i < inventory.maxSlots; i++)
         {
-            GameObject obj = Instantiate(slotPrefab, inventoryParent);
-            SlotUI slot = obj.GetComponent<SlotUI>();
+            int slotIndex = useOffset ? i + 8 : i;
+            SlotUI slot = SlotUIFactory.Create(
+                slotPrefab,
+                inventoryParent,
+                slotIndex,
+                inventory,
+                dragIcon,
+                inventory.items[slotIndex]);
 
-            slot.slotIndex = useOffset ? i + 8 : i;
-            slot.slotContainer = inventory;
-            slot.dragIcon = dragIcon;
-            slot.SetStackSilently(inventory.items[slot.slotIndex]); // 🔄 Silent
-
-            inventorySlots.Add(slot);
+            if (slot != null)
+                inventorySlots.Add(slot);
         }
 
         Debug.Log($"✅ InventoryGridUI → {inventorySlots.Count} Slots generiert (Offset: {(useOffset ? 8 : 0)})");
@@ -108,12 +110,7 @@ public class InventoryGridUI : MonoBehaviour
         if (inventoryItems == null || inventorySlots.Count == 0)
             return;
 
-        for (int i = 0; i < inventorySlots.Count; i++)
-        {
-            var slot = inventorySlots[i];
-            ItemStack stack = (slot.slotIndex < inventoryItems.Count) ? inventoryItems[slot.slotIndex] : null;
-            slot.SetStackSilently(stack); // 🔄 Silent
-        }
+        SlotUIFactory.Refresh(inventorySlots, inventory);
     }
 
     public Inventory GetInventory() => inventory;

@@ -12,7 +12,6 @@ public class RadialInventory : MonoBehaviour
 
     [Header("Steuerung")]
     public KeyCode openMenuKey = KeyCode.B;
-    public float deadZone = 0.3f;
 
     private int highlightedSlot = -1;
     private int activeSlot = -1;
@@ -37,15 +36,16 @@ public class RadialInventory : MonoBehaviour
         if (Input.GetKeyDown(openMenuKey))
         {
             bool otherUIOpen = UIInteractionManager.Instance != null && UIInteractionManager.Instance.IsAnyPanelOpen();
-            Debug.Log($"Versuche B‑Menü öffnen (RadialInventory) – anderes UI offen? {otherUIOpen}");
+            bool alreadyOpen = buildingMenuUI != null && buildingMenuUI.IsOpen;
+            Debug.Log($"Versuche B‑Menü öffnen (RadialInventory) – anderes UI offen? {otherUIOpen}, Menü schon offen? {alreadyOpen}");
 
-            if (!otherUIOpen)
+            if (!otherUIOpen && !alreadyOpen)
             {
                 OpenMenu();
             }
             else
             {
-                Debug.Log("🚫 Radial-Menü blockiert – ein UI ist bereits offen.");
+                Debug.Log("🚫 Radial-Menü blockiert – ein UI ist bereits offen oder das Menü ist schon geöffnet.");
             }
         }
 
@@ -99,29 +99,14 @@ public class RadialInventory : MonoBehaviour
 
     private void UpdateMenuSelection()
     {
-        if (buildingMenuUI == null) return;
-
-        Vector2 mousePos = Input.mousePosition;
-        Vector2 center = new Vector2(Screen.width / 2f, Screen.height / 2f);
-        Vector2 dir = (mousePos - center).normalized;
-
-        if (dir.magnitude < deadZone)
+        if (buildingMenuUI == null)
         {
-            buildingMenuUI.HighlightSlot(-1);
             highlightedSlot = -1;
             return;
         }
 
-        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-        if (angle < 0) angle += 360f;
-
-        int slotIndex = Mathf.FloorToInt((angle + 22.5f) / 45f) % SLOT_COUNT;
-
-        if (slotIndex != highlightedSlot)
-        {
-            highlightedSlot = slotIndex;
-            buildingMenuUI.HighlightSlot(slotIndex);
-        }
+        buildingMenuUI.UpdateHighlight();
+        highlightedSlot = buildingMenuUI.highlightedIndex;
     }
 
     private void ConfirmSelection()
