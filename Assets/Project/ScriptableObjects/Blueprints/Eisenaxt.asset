@@ -22,8 +22,8 @@ MonoBehaviour:
   effectValue: 0
   value: 0
   maxStack: 1
-  isCraftable: 0
-  craftingCategory: 0
+  isCraftable: 1
+  craftingCategory: 2
   dropPrefab: {fileID: 0}
   buildingDefinition: {fileID: 0}
   unlocksRecipes:
