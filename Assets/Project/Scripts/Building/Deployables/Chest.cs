@@ -72,10 +72,11 @@ public class Chest : MonoBehaviour, IInteractable
             chestPanel.gameObject.SetActive(true);
 
         // Player-Inventory finden
-        Inventory playerInv = GameObject.FindGameObjectWithTag("Player")?.GetComponent<Inventory>();
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        Inventory playerInv = player != null ? player.GetComponentInChildren<Inventory>(true) : null;
         if (playerInv == null)
         {
-            Debug.LogError("❌ Kein Player mit Tag 'Player' gefunden!");
+            Debug.LogError("❌ Kein Player-Inventory am Player oder dessen Children gefunden!");
             return;
         }
 

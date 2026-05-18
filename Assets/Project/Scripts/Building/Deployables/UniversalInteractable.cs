@@ -131,24 +131,16 @@ public class UniversalInteractable : MonoBehaviour, IInteractable
                 {
                     if (UIInteractionManager.Instance != null)
                     {
-                        UIInteractionManager.Instance.OpenPanelByName(act.panelName);
-                        Debug.Log($"   📂 UI Panel '{act.panelName}' wird geöffnet.");
-
-                        // Wenn es sich um einen Furnace handelt
-                        if (act.panelName.ToLower().Contains("furnace"))
+                        var furnace = GetComponent<Furnace>();
+                        if (furnace != null)
                         {
-                            var furnaceUI = Object.FindFirstObjectByType<FurnaceUI>();
-                            var furnace = GetComponent<Furnace>();
-
-                            if (furnaceUI != null && furnace != null)
-                            {
-                                furnaceUI.BindFurnace(furnace);
-                                Debug.Log("   🔥 FurnaceUI wurde erfolgreich mit dem Furnace verbunden.");
-                            }
-                            else
-                            {
-                                Debug.LogWarning("⚠️ FurnaceUI oder Furnace konnte nicht gefunden werden.");
-                            }
+                            UIInteractionManager.Instance.OpenPanelByNameWithContext(act.panelName, furnace);
+                            Debug.Log($"   📂 UI Panel '{act.panelName}' wird mit Furnace-Kontext geöffnet.");
+                        }
+                        else
+                        {
+                            UIInteractionManager.Instance.OpenPanelByName(act.panelName);
+                            Debug.Log($"   📂 UI Panel '{act.panelName}' wird geöffnet.");
                         }
                     }
                     else
