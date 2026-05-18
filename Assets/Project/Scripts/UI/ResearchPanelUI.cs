@@ -14,27 +14,27 @@ public class ResearchPanelUI : MonoBehaviour
     public ItemTooltip recipeTooltip;
 
     [Header("Display")]
-    [Tooltip("Wenn aktiv, werden nur Rezepte dieser Station angezeigt.")]
+    [Tooltip("Wenn aktiv, werden nur Blueprints angezeigt, deren Rezepte zu dieser Station gehören.")]
     public bool filterByCraftingStation = false;
     public CraftingStation shownCraftingStation = CraftingStation.Inventory;
 
-    [Tooltip("Wenn aktiv, werden nur Rezepte dieser Research-Kategorie angezeigt.")]
+    [Tooltip("Wenn aktiv, werden nur Blueprints dieser Research-Kategorie angezeigt.")]
     public bool filterByResearchCategory = false;
     public ResearchCategory shownResearchCategory = ResearchCategory.Basics;
 
-    [Tooltip("Wenn aktiv, blendet das Research-Panel Rezepte aus, die weder erforschbar noch bereits gelernt sind.")]
-    public bool hideNonResearchableRecipes = true;
+    [Tooltip("Wenn aktiv, blendet das Research-Panel Items aus, die keine Blueprint-Items sind oder keine Rezepte enthalten.")]
+    public bool hideInvalidBlueprints = true;
 
     [Tooltip("Wenn aktiv, werden automatisch Überschriften zwischen den Research-Kategorien eingefügt.")]
     public bool showCategoryHeaders = true;
 
-    [Tooltip("Farbe für bereits gelernte Rezepte.")]
+    [Tooltip("Farbe für bereits gelernte Blueprints.")]
     public Color learnedTint = Color.white;
 
-    [Tooltip("Farbe für noch nicht gelernte Rezepte. Alpha < 1 macht die Icons sichtbar ausgegraut.")]
+    [Tooltip("Farbe für noch nicht gelernte Blueprints. Alpha < 1 macht die Icons sichtbar ausgegraut.")]
     public Color lockedTint = new Color(0.35f, 0.35f, 0.35f, 0.6f);
 
-    [Tooltip("Noch nicht gelernte Rezepte können angeklickt werden, um sie dauerhaft freizuschalten.")]
+    [Tooltip("Noch nicht gelernte Standard-Blueprints können angeklickt werden, um sie dauerhaft freizuschalten.")]
     public bool unlockOnClick = true;
 
     private Inventory inventory;
@@ -74,28 +74,28 @@ public class ResearchPanelUI : MonoBehaviour
             Destroy(child.gameObject);
 
         ResearchCategory? lastCategory = null;
-        foreach (Recipe recipe in GetVisibleRecipes())
+        foreach (Item blueprint in GetVisibleBlueprints())
         {
-            if (showCategoryHeaders && (!lastCategory.HasValue || lastCategory.Value != recipe.researchCategory))
+            if (showCategoryHeaders && (!lastCategory.HasValue || lastCategory.Value != blueprint.researchCategory))
             {
-                CreateCategoryHeader(recipe.researchCategory);
-                lastCategory = recipe.researchCategory;
+                CreateCategoryHeader(blueprint.researchCategory);
+                lastCategory = blueprint.researchCategory;
             }
 
-            CreateRecipeIcon(recipe);
+            CreateBlueprintIcon(blueprint);
         }
     }
 
-    private IEnumerable<Recipe> GetVisibleRecipes()
+    private IEnumerable<Item> GetVisibleBlueprints()
     {
-        return craftingManager.GetAllRecipes()
-            .Where(recipe => recipe != null)
-            .Where(recipe => !filterByCraftingStation || recipe.craftingStation == shownCraftingStation)
-            .Where(recipe => !filterByResearchCategory || recipe.researchCategory == shownResearchCategory)
-            .Where(recipe => !hideNonResearchableRecipes || recipe.canBeResearched || IsLearned(recipe))
-            .OrderBy(recipe => recipe.researchCategory)
-            .ThenBy(recipe => recipe.craftingStation)
-            .ThenBy(recipe => recipe.recipeName);
+        return craftingManager.GetAllBlueprints()
+            .Where(blueprint => blueprint != null)
+            .Where(blueprint => !hideInvalidBlueprints || IsValidBlueprint(blueprint))
+            .Where(blueprint => !filterByCraftingStation || HasRecipeForStation(blueprint, shownCraftingStation))
+            .Where(blueprint => !filterByResearchCategory || blueprint.researchCategory == shownResearchCategory)
+            .OrderBy(blueprint => blueprint.researchCategory)
+            .ThenBy(blueprint => blueprint.blueprintUnlockMode)
+            .ThenBy(GetBlueprintDisplayName);
     }
 
     private void CreateCategoryHeader(ResearchCategory category)
@@ -111,20 +111,25 @@ public class ResearchPanelUI : MonoBehaviour
         label.raycastTarget = false;
     }
 
-    private void CreateRecipeIcon(Recipe recipe)
+    private void CreateBlueprintIcon(Item blueprint)
     {
         GameObject entry = Instantiate(recipeIconPrefab, recipeListParent);
-        bool learned = IsLearned(recipe);
+        bool learned = IsBlueprintLearned(blueprint);
 
         TextMeshProUGUI label = entry.GetComponentInChildren<TextMeshProUGUI>(true);
         if (label != null)
-            label.text = recipe.recipeName;
+            label.text = GetBlueprintDisplayName(blueprint);
 
         RawImage rawImage = entry.GetComponentInChildren<RawImage>(true);
-        if (rawImage != null && recipe.outputItem != null && recipe.outputItem.iconMaterial != null)
+        if (rawImage != null)
         {
-            rawImage.texture = recipe.outputItem.iconMaterial.mainTexture;
-            rawImage.material = recipe.outputItem.iconMaterial;
+            Material iconMaterial = GetBlueprintIconMaterial(blueprint);
+            if (iconMaterial != null)
+            {
+                rawImage.texture = iconMaterial.mainTexture;
+                rawImage.material = iconMaterial;
+            }
+
             rawImage.color = learned ? learnedTint : lockedTint;
         }
 
@@ -135,69 +140,113 @@ public class ResearchPanelUI : MonoBehaviour
         Button button = entry.GetComponent<Button>() ?? entry.GetComponentInChildren<Button>(true);
         if (button != null)
         {
-            button.interactable = learned || (unlockOnClick && recipe.canBeResearched);
+            button.interactable = learned || (unlockOnClick && craftingManager.CanResearchBlueprint(blueprint));
             button.onClick.RemoveAllListeners();
-            button.onClick.AddListener(() => OnRecipeClicked(recipe));
+            button.onClick.AddListener(() => OnBlueprintClicked(blueprint));
         }
     }
 
-    private void OnRecipeClicked(Recipe recipe)
+    private void OnBlueprintClicked(Item blueprint)
     {
-        if (recipe == null)
+        if (blueprint == null)
             return;
 
-        if (!IsLearned(recipe) && unlockOnClick && recipe.canBeResearched)
+        if (!IsBlueprintLearned(blueprint) && unlockOnClick && craftingManager.CanResearchBlueprint(blueprint))
         {
-            bool unlocked = false;
-
-            if (playerBlueprints != null)
-                unlocked = playerBlueprints.UnlockRecipe(recipe);
-            else if (craftingManager != null)
-                unlocked = craftingManager.UnlockRecipe(recipe);
+            bool unlocked = playerBlueprints != null
+                ? playerBlueprints.UnlockBlueprint(blueprint)
+                : craftingManager.UnlockBlueprint(blueprint);
 
             if (unlocked)
             {
-                Debug.Log($"🔬 ResearchPanel: {recipe.recipeName} erforscht.");
+                Debug.Log($"🔬 ResearchPanel: {blueprint.itemName} erforscht.");
                 RefreshOpenCraftingUIs();
                 RefreshRecipes();
             }
         }
 
-        ShowRecipeTooltip(recipe);
+        ShowBlueprintTooltip(blueprint);
     }
 
-    public void ShowRecipeTooltip(Recipe recipe)
+    public void ShowBlueprintTooltip(Item blueprint)
     {
-        if (recipeTooltip == null || recipe == null)
+        if (recipeTooltip == null || blueprint == null)
             return;
 
-        string learnedText = IsLearned(recipe) ? "<color=#00FF00>Gelernt</color>" : "<color=#AAAAAA>Nicht gelernt</color>";
-        string researchText = recipe.canBeResearched ? "Erforschbar" : "Nicht erforschbar";
-        string desc = $"{recipe.recipeName}\n{learnedText}\n{researchText}\nKategorie: {FormatCategoryName(recipe.researchCategory)}\nCrafting-Station: {recipe.craftingStation}\n\n";
+        bool learned = IsBlueprintLearned(blueprint);
+        string learnedText = learned ? "<color=#00FF00>Gelernt</color>" : "<color=#AAAAAA>Nicht gelernt</color>";
+        string modeText = blueprint.blueprintUnlockMode == BlueprintUnlockMode.Learnable
+            ? "Standard-Blueprint (erforschbar)"
+            : "Fund-Blueprint (nur finden)";
+        string desc = $"{GetBlueprintDisplayName(blueprint)}\n{learnedText}\n{modeText}\nKategorie: {FormatCategoryName(blueprint.researchCategory)}\n\n";
 
-        foreach (var ing in recipe.ingredients ?? System.Array.Empty<Recipe.Ingredient>())
+        foreach (var recipe in blueprint.unlocksRecipes ?? System.Array.Empty<Recipe>())
         {
-            if (ing?.item == null)
+            if (recipe == null)
                 continue;
 
-            int owned = inventory != null ? inventory.GetAmountOf(ing.item) : 0;
-            string color = owned >= ing.amount ? "#00FF00" : "#FF5555";
-            desc += $"<color={color}>({owned} / {ing.amount}) {ing.item.itemName}</color>\n";
+            desc += $"<b>{recipe.recipeName}</b> ({recipe.craftingStation})\n";
+            foreach (var ing in recipe.ingredients ?? System.Array.Empty<Recipe.Ingredient>())
+            {
+                if (ing?.item == null)
+                    continue;
+
+                int owned = inventory != null ? inventory.GetAmountOf(ing.item) : 0;
+                string color = owned >= ing.amount ? "#00FF00" : "#FF5555";
+                desc += $"<color={color}>({owned} / {ing.amount}) {ing.item.itemName}</color>\n";
+            }
         }
 
-        string actionText = !IsLearned(recipe) && recipe.canBeResearched ? "Klicken zum Erforschen" : string.Empty;
+        string actionText = !learned && craftingManager != null && craftingManager.CanResearchBlueprint(blueprint)
+            ? "Klicken zum Erforschen"
+            : string.Empty;
         recipeTooltip.ShowCustom(desc, actionText);
     }
 
-    private bool IsLearned(Recipe recipe)
+    private bool IsValidBlueprint(Item blueprint)
     {
-        if (recipe == null)
+        return blueprint.itemType == ItemType.Blueprint &&
+            blueprint.unlocksRecipes != null &&
+            blueprint.unlocksRecipes.Any(recipe => recipe != null);
+    }
+
+    private bool HasRecipeForStation(Item blueprint, CraftingStation station)
+    {
+        return blueprint.unlocksRecipes != null &&
+            blueprint.unlocksRecipes.Any(recipe => recipe != null && recipe.craftingStation == station);
+    }
+
+    private bool IsBlueprintLearned(Item blueprint)
+    {
+        if (blueprint == null || blueprint.unlocksRecipes == null)
             return false;
 
-        if (craftingManager != null)
-            return craftingManager.IsRecipeUnlocked(recipe);
+        return blueprint.unlocksRecipes
+            .Where(recipe => recipe != null)
+            .All(recipe => craftingManager != null
+                ? craftingManager.IsRecipeUnlocked(recipe)
+                : recipe.learnedAtStart || (playerBlueprints != null && playerBlueprints.HasUnlocked(recipe)));
+    }
 
-        return recipe.learnedAtStart || (playerBlueprints != null && playerBlueprints.HasUnlocked(recipe));
+    private Material GetBlueprintIconMaterial(Item blueprint)
+    {
+        if (blueprint.iconMaterial != null)
+            return blueprint.iconMaterial;
+
+        return blueprint.unlocksRecipes
+            ?.Select(recipe => recipe != null && recipe.outputItem != null ? recipe.outputItem.iconMaterial : null)
+            .FirstOrDefault(material => material != null);
+    }
+
+    private string GetBlueprintDisplayName(Item blueprint)
+    {
+        if (blueprint == null)
+            return string.Empty;
+
+        if (!string.IsNullOrWhiteSpace(blueprint.itemName))
+            return blueprint.itemName;
+
+        return blueprint.name;
     }
 
     private string FormatCategoryName(ResearchCategory category)

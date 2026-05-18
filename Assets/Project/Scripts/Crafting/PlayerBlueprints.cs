@@ -21,13 +21,30 @@ public class PlayerBlueprints : MonoBehaviour
     /// </summary>
     public bool UnlockRecipe(Recipe recipe)
     {
-        if (!HasUnlocked(recipe))
-        {
-            unlockedRecipes.Add(recipe);
-            Debug.Log($"🔓 Rezept freigeschaltet: {recipe.recipeName}");
-            return true;
-        }
+        if (recipe == null || recipe.learnedAtStart || HasUnlocked(recipe))
+            return false;
 
-        return false;
+        unlockedRecipes.Add(recipe);
+        Debug.Log($"🔓 Rezept freigeschaltet: {recipe.recipeName}");
+        return true;
+    }
+
+    /// <summary>
+    /// Lernt alle Rezepte eines lernbaren Blueprint-Items dauerhaft.
+    /// Fund-Blueprints werden hier bewusst nicht akzeptiert.
+    /// </summary>
+    public bool UnlockBlueprint(Item blueprint)
+    {
+        if (blueprint == null || !blueprint.IsLearnableBlueprint || blueprint.unlocksRecipes == null)
+            return false;
+
+        bool unlockedAny = false;
+        foreach (var recipe in blueprint.unlocksRecipes)
+            unlockedAny |= UnlockRecipe(recipe);
+
+        if (unlockedAny)
+            Debug.Log($"📘 Blueprint erforscht: {blueprint.itemName}");
+
+        return unlockedAny;
     }
 }

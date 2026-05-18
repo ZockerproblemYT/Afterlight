@@ -232,10 +232,9 @@ public class Inventory : MonoBehaviour, ISlotContainer
         return items.Any(stack =>
             stack != null &&
             stack.item != null &&
-            stack.item.itemType == ItemType.Blueprint &&
+            stack.item.IsFoundOnlyBlueprint &&
             stack.item.unlocksRecipes != null &&
-            stack.item.unlocksRecipes.Contains(recipe) &&
-            !stack.item.isEngram);
+            stack.item.unlocksRecipes.Contains(recipe));
     }
 
     public Item FindBlueprintFor(Recipe recipe)
@@ -244,10 +243,9 @@ public class Inventory : MonoBehaviour, ISlotContainer
             .Where(stack =>
                 stack != null &&
                 stack.item != null &&
-                stack.item.itemType == ItemType.Blueprint &&
+                stack.item.IsFoundOnlyBlueprint &&
                 stack.item.unlocksRecipes != null &&
-                stack.item.unlocksRecipes.Contains(recipe) &&
-                !stack.item.isEngram)
+                stack.item.unlocksRecipes.Contains(recipe))
             .Select(stack => stack.item)
             .FirstOrDefault();
     }
