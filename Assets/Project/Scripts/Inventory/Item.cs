@@ -30,12 +30,19 @@ public class Item : ScriptableObject
     public StructureDefinition buildingDefinition;
 
     [Header("📘 Blueprint Settings")]
+    [Tooltip("Rezepte, die dieses Blueprint-Item freischaltet oder temporär bereitstellt.")]
     public Recipe[] unlocksRecipes;
-    public bool isEngram = false;
+    [Tooltip("Lernbare Blueprints können erforscht werden. Fund-Blueprints schalten Rezepte nur frei, solange das Item gefunden/besessen wurde.")]
+    public BlueprintUnlockMode blueprintUnlockMode = BlueprintUnlockMode.Learnable;
+    [Tooltip("Kategorie, unter der dieses Blueprint im Research-Panel einsortiert wird.")]
+    public ResearchCategory researchCategory = ResearchCategory.Basics;
     public Rarity rarity = Rarity.Common;
     public float durabilityMultiplier = 1.0f;
     public float damageMultiplier = 1.0f;
     public float speedMultiplier = 1.0f;
+
+    public bool IsLearnableBlueprint => itemType == ItemType.Blueprint && blueprintUnlockMode == BlueprintUnlockMode.Learnable;
+    public bool IsFoundOnlyBlueprint => itemType == ItemType.Blueprint && blueprintUnlockMode == BlueprintUnlockMode.FoundOnly;
 
     [Header("🔥 Furnace Settings")]
     [Tooltip("Ist dieses Item als Brennstoff nutzbar?")]
@@ -55,6 +62,24 @@ public enum ItemType
     Ammunition,
     Structure,
     Blueprint
+}
+
+public enum BlueprintUnlockMode
+{
+    Learnable,
+    FoundOnly
+}
+
+public enum ResearchCategory
+{
+    Basics,
+    Tools,
+    Building,
+    CraftingStations,
+    Resources,
+    Weapons,
+    Armor,
+    Other
 }
 
 public enum ConsumableEffect
