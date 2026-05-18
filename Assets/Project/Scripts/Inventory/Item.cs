@@ -17,6 +17,7 @@ public class Item : ScriptableObject
 
     [Header("⚙️ General Settings")]
     public float value = 0f;
+    public float weight = 1f;
     public int maxStack = 1;
 
     [Header("🛠 Crafting Info")]
@@ -30,15 +31,18 @@ public class Item : ScriptableObject
     [Tooltip("Prefab, das beim Ausruesten dieses Items am Player-Equipment-Socket angezeigt wird.")]
     public GameObject equippedPrefab;
 
+    [Tooltip("Multiplier applied to resource drops when this item harvests a resource node.")]
+    public float harvestYieldMultiplier = 1f;
+
     [Header("🏗 Building Info")]
     public StructureDefinition buildingDefinition;
 
     [Header("📘 Blueprint Settings")]
-    [Tooltip("Rezepte, die dieses Blueprint-Item freischaltet oder temporär bereitstellt.")]
+    [Tooltip("Recipes unlocked or temporarily provided by this blueprint item.")]
     public Recipe[] unlocksRecipes;
-    [Tooltip("Lernbare Blueprints können erforscht werden. Fund-Blueprints schalten Rezepte nur frei, solange das Item gefunden/besessen wurde.")]
+    [Tooltip("Learnable blueprints can be researched. Found-only blueprints provide recipes only while the item is owned.")]
     public BlueprintUnlockMode blueprintUnlockMode = BlueprintUnlockMode.Learnable;
-    [Tooltip("Kategorie, unter der dieses Blueprint im Research-Panel einsortiert wird.")]
+    [Tooltip("Research panel category for this blueprint.")]
     public ResearchCategory researchCategory = ResearchCategory.Basics;
     public Rarity rarity = Rarity.Common;
     public float durabilityMultiplier = 1.0f;
@@ -49,10 +53,10 @@ public class Item : ScriptableObject
     public bool IsFoundOnlyBlueprint => itemType == ItemType.Blueprint && blueprintUnlockMode == BlueprintUnlockMode.FoundOnly;
 
     [Header("🔥 Furnace Settings")]
-    [Tooltip("Ist dieses Item als Brennstoff nutzbar?")]
+    [Tooltip("Can this item be used as fuel?")]
     public bool isFuel = false;
 
-    [Tooltip("Brenndauer in Sekunden (wenn als Brennstoff verwendet).")]
+    [Tooltip("Burn duration in seconds when used as fuel.")]
     public float burnTime = 5f;
 }
 

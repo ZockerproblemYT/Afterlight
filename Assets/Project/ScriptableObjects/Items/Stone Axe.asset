@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80a78a789fbcf584ab392ca8a1e1a9a8, type: 3}
+  m_Name: Stone Axe
+  m_EditorClassIdentifier: Assembly-CSharp::Item
+  itemName: Stone Axe
+  iconMaterial: {fileID: 2100000, guid: d9b539505f81f1d479f24aacf14003f6, type: 2}
+  itemType: 2
+  toolType: 2
+  description: A basic stone axe for chopping trees early on.
+  actionHint: Press O to Drop
+  effect: 0
+  effectValue: 0
+  value: 0
+  maxStack: 1
+  isCraftable: 1
+  craftingCategory: 2
+  dropPrefab: {fileID: 5574056434682280140, guid: aa8e47ad3bdbd4443880fd239cbc224e, type: 3}
+  equippedPrefab: {fileID: 8300665807779242642, guid: 7bfcaeba4c08685418182e90eede995d, type: 3}
+  harvestYieldMultiplier: 1
+  buildingDefinition: {fileID: 0}
+  unlocksRecipes: []
+  blueprintUnlockMode: 0
+  researchCategory: 0
+  rarity: 0
+  durabilityMultiplier: 1
+  damageMultiplier: 1
+  speedMultiplier: 1
+  isFuel: 0
+  burnTime: 5

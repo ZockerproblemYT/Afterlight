@@ -20,9 +20,10 @@ public class RecipeButtonUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         linkedRecipe = recipe;
         craftingUI = ui;
         ResetInteractionState();
-        label.text = recipe.recipeName;
+        if (label != null)
+            label.text = recipe != null ? recipe.recipeName : "";
 
-        if (iconImage != null && recipe.outputItem.iconMaterial != null)
+        if (iconImage != null && recipe?.outputItem?.iconMaterial != null)
         {
             iconImage.texture = recipe.outputItem.iconMaterial.mainTexture;
             iconImage.material = recipe.outputItem.iconMaterial;
@@ -42,7 +43,7 @@ public class RecipeButtonUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     void Update()
     {
-        if (isHovered && craftingUI != null && craftingUI.isActiveAndEnabled && Input.GetKeyDown(KeyCode.E))
+        if (isHovered && linkedRecipe != null && craftingUI != null && craftingUI.isActiveAndEnabled && Input.GetKeyDown(KeyCode.E))
         {
             craftingUI.TryCraft(linkedRecipe);
         }
@@ -51,17 +52,22 @@ public class RecipeButtonUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     public void OnPointerEnter(PointerEventData eventData)
     {
         isHovered = true;
-        craftingUI.ShowRecipeTooltip(linkedRecipe);
+        if (craftingUI != null && linkedRecipe != null)
+            craftingUI.ShowRecipeTooltip(linkedRecipe);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
         isHovered = false;
-        craftingUI.HideRecipeTooltip();
+        if (craftingUI != null)
+            craftingUI.HideRecipeTooltip();
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (craftingUI == null || linkedRecipe == null)
+            return;
+
         if (eventData.button == PointerEventData.InputButton.Left)
         {
             float timeSinceLastClick = Time.time - lastClickTime;

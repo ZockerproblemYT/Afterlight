@@ -4,8 +4,8 @@ public enum ResourceToolType
 {
     Any,
     Hand,
-    Axt,
-    Spitzhacke
+    Axe,
+    Pickaxe
 }
 
 

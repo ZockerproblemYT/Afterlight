@@ -12,6 +12,12 @@ public class ResearchPanelUI : MonoBehaviour
     public Transform recipeListParent;
     public GameObject recipeIconPrefab;
     public ItemTooltip recipeTooltip;
+    public TMP_InputField searchInput;
+
+    [Header("Grid")]
+    public int gridColumns = 5;
+    public Vector2 recipeCellSize = new(112f, 122f);
+    public Vector2 recipeCellSpacing = new(8f, 8f);
 
     [Header("Display")]
     [Tooltip("Wenn aktiv, werden nur Blueprints angezeigt, deren Rezepte zu dieser Station gehören.")]
@@ -26,7 +32,7 @@ public class ResearchPanelUI : MonoBehaviour
     public bool hideInvalidBlueprints = true;
 
     [Tooltip("Wenn aktiv, werden automatisch Überschriften zwischen den Research-Kategorien eingefügt.")]
-    public bool showCategoryHeaders = true;
+    public bool showCategoryHeaders = false;
 
     [Tooltip("Farbe für bereits gelernte Blueprints.")]
     public Color learnedTint = Color.white;
@@ -47,17 +53,25 @@ public class ResearchPanelUI : MonoBehaviour
         if (playerBlueprints == null)
             playerBlueprints = FindAnyObjectByType<PlayerBlueprints>();
 
-        inventory = FindAnyObjectByType<Inventory>();
+        inventory = Inventory.FindPlayerInventory();
+        EnsureSearchInput();
+        ConfigureRecipeGrid();
     }
 
     private void OnEnable()
     {
+        EnsureSearchInput();
+        ConfigureRecipeGrid();
+        BindSearchInput();
         RefreshRecipes();
         UICursorHandler.RegisterUIOpen();
     }
 
     private void OnDisable()
     {
+        if (searchInput != null)
+            searchInput.onValueChanged.RemoveListener(OnSearchChanged);
+
         recipeTooltip?.HideTooltip();
         UICursorHandler.RegisterUIClose();
     }
@@ -93,6 +107,7 @@ public class ResearchPanelUI : MonoBehaviour
             .Where(blueprint => !hideInvalidBlueprints || IsValidBlueprint(blueprint))
             .Where(blueprint => !filterByCraftingStation || HasRecipeForStation(blueprint, shownCraftingStation))
             .Where(blueprint => !filterByResearchCategory || blueprint.researchCategory == shownResearchCategory)
+            .Where(MatchesSearch)
             .OrderBy(blueprint => blueprint.researchCategory)
             .ThenBy(blueprint => blueprint.blueprintUnlockMode)
             .ThenBy(GetBlueprintDisplayName);
@@ -116,9 +131,8 @@ public class ResearchPanelUI : MonoBehaviour
         GameObject entry = Instantiate(recipeIconPrefab, recipeListParent);
         bool learned = IsBlueprintLearned(blueprint);
 
-        TextMeshProUGUI label = entry.GetComponentInChildren<TextMeshProUGUI>(true);
-        if (label != null)
-            label.text = GetBlueprintDisplayName(blueprint);
+        TextMeshProUGUI label = EnsureBlueprintLabel(entry);
+        label.text = GetBlueprintDisplayName(blueprint);
 
         RawImage rawImage = entry.GetComponentInChildren<RawImage>(true);
         if (rawImage != null)
@@ -144,6 +158,33 @@ public class ResearchPanelUI : MonoBehaviour
             button.onClick.RemoveAllListeners();
             button.onClick.AddListener(() => OnBlueprintClicked(blueprint));
         }
+    }
+
+    private TextMeshProUGUI EnsureBlueprintLabel(GameObject entry)
+    {
+        TextMeshProUGUI label = entry.GetComponentInChildren<TextMeshProUGUI>(true);
+        if (label != null)
+            return label;
+
+        GameObject labelObject = new("BlueprintName", typeof(RectTransform), typeof(TextMeshProUGUI));
+        labelObject.transform.SetParent(entry.transform, false);
+
+        RectTransform rect = labelObject.GetComponent<RectTransform>();
+        rect.anchorMin = new Vector2(0f, 0f);
+        rect.anchorMax = new Vector2(1f, 0f);
+        rect.pivot = new Vector2(0.5f, 0f);
+        rect.anchoredPosition = new Vector2(0f, 4f);
+        rect.sizeDelta = new Vector2(0f, 34f);
+
+        label = labelObject.GetComponent<TextMeshProUGUI>();
+        label.fontSize = 13f;
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 9f;
+        label.fontSizeMax = 13f;
+        label.alignment = TextAlignmentOptions.Center;
+        label.color = Color.white;
+        label.raycastTarget = false;
+        return label;
     }
 
     private void OnBlueprintClicked(Item blueprint)
@@ -267,5 +308,147 @@ public class ResearchPanelUI : MonoBehaviour
             if (craftingUI != null && craftingUI.isActiveAndEnabled)
                 craftingUI.RefreshRecipes();
         }
+    }
+
+    private bool MatchesSearch(Item blueprint)
+    {
+        if (blueprint == null)
+            return false;
+
+        string query = searchInput != null ? searchInput.text : string.Empty;
+        if (string.IsNullOrWhiteSpace(query))
+            return true;
+
+        query = query.Trim().ToLowerInvariant();
+        if (GetBlueprintDisplayName(blueprint).ToLowerInvariant().Contains(query))
+            return true;
+
+        return blueprint.unlocksRecipes != null &&
+            blueprint.unlocksRecipes.Any(recipe =>
+                recipe != null &&
+                ((recipe.recipeName ?? string.Empty).ToLowerInvariant().Contains(query) ||
+                 (recipe.outputItem != null && GetItemDisplayName(recipe.outputItem).ToLowerInvariant().Contains(query))));
+    }
+
+    private string GetItemDisplayName(Item item)
+    {
+        if (item == null)
+            return string.Empty;
+
+        return !string.IsNullOrWhiteSpace(item.itemName) ? item.itemName : item.name;
+    }
+
+    private void OnSearchChanged(string _)
+    {
+        RefreshRecipes();
+    }
+
+    private void BindSearchInput()
+    {
+        if (searchInput == null)
+            return;
+
+        searchInput.onValueChanged.RemoveListener(OnSearchChanged);
+        searchInput.onValueChanged.AddListener(OnSearchChanged);
+    }
+
+    private void ConfigureRecipeGrid()
+    {
+        if (recipeListParent == null)
+            return;
+
+        VerticalLayoutGroup vertical = recipeListParent.GetComponent<VerticalLayoutGroup>();
+        if (vertical != null)
+            vertical.enabled = false;
+
+        HorizontalLayoutGroup horizontal = recipeListParent.GetComponent<HorizontalLayoutGroup>();
+        if (horizontal != null)
+            horizontal.enabled = false;
+
+        GridLayoutGroup grid = recipeListParent.GetComponent<GridLayoutGroup>();
+        if (grid == null)
+            grid = recipeListParent.gameObject.AddComponent<GridLayoutGroup>();
+
+        grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        grid.constraintCount = Mathf.Max(1, gridColumns);
+        grid.cellSize = recipeCellSize;
+        grid.spacing = recipeCellSpacing;
+        grid.childAlignment = TextAnchor.UpperLeft;
+    }
+
+    private void EnsureSearchInput()
+    {
+        if (searchInput != null || recipeListParent == null)
+            return;
+
+        searchInput = GetComponentInChildren<TMP_InputField>(true);
+        if (searchInput != null)
+        {
+            PositionSearchInput(searchInput, "ResearchSearchField");
+            return;
+        }
+
+        Transform parent = transform;
+        GameObject searchObject = new("ResearchSearchField", typeof(RectTransform), typeof(Image), typeof(TMP_InputField));
+        searchObject.transform.SetParent(parent, false);
+
+        RectTransform rect = searchObject.GetComponent<RectTransform>();
+        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMax = new Vector2(0f, 1f);
+        rect.pivot = new Vector2(0f, 1f);
+        rect.anchoredPosition = new Vector2(12f, -12f);
+        rect.sizeDelta = new Vector2(320f, 34f);
+        searchObject.transform.SetAsLastSibling();
+
+        Image background = searchObject.GetComponent<Image>();
+        background.color = new Color(0f, 0f, 0f, 0.45f);
+
+        searchInput = searchObject.GetComponent<TMP_InputField>();
+        searchInput.textViewport = rect;
+
+        TextMeshProUGUI text = CreateSearchText(searchObject.transform, "Text", string.Empty, Color.white);
+        TextMeshProUGUI placeholder = CreateSearchText(searchObject.transform, "Placeholder", "Search research...", new Color(1f, 1f, 1f, 0.45f));
+
+        searchInput.textComponent = text;
+        searchInput.placeholder = placeholder;
+        searchInput.targetGraphic = background;
+        PositionSearchInput(searchInput, "ResearchSearchField");
+    }
+
+    private void PositionSearchInput(TMP_InputField input, string autoName)
+    {
+        if (input == null || input.name != autoName)
+            return;
+
+        if (input.transform.parent != transform)
+            input.transform.SetParent(transform, false);
+
+        RectTransform rect = input.GetComponent<RectTransform>();
+        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMax = new Vector2(0f, 1f);
+        rect.pivot = new Vector2(0f, 1f);
+        rect.anchoredPosition = new Vector2(12f, -12f);
+        rect.sizeDelta = new Vector2(320f, 34f);
+        input.transform.SetAsLastSibling();
+    }
+
+    private TextMeshProUGUI CreateSearchText(Transform parent, string name, string textValue, Color color)
+    {
+        GameObject textObject = new(name, typeof(RectTransform), typeof(TextMeshProUGUI));
+        textObject.transform.SetParent(parent, false);
+
+        RectTransform rect = textObject.GetComponent<RectTransform>();
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = new Vector2(10f, 4f);
+        rect.offsetMax = new Vector2(-10f, -4f);
+
+        TextMeshProUGUI label = textObject.GetComponent<TextMeshProUGUI>();
+        label.text = textValue;
+        label.color = color;
+        label.fontSize = 18f;
+        label.alignment = TextAlignmentOptions.MidlineLeft;
+        label.raycastTarget = false;
+        return label;
     }
 }

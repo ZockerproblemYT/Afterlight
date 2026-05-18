@@ -19,7 +19,7 @@ public class CraftingManager : MonoBehaviour
 
     void Start()
     {
-        playerInventory = FindAnyObjectByType<Inventory>();
+        playerInventory = Inventory.FindPlayerInventory();
         playerBlueprints = FindAnyObjectByType<PlayerBlueprints>();
 
         foreach (var recipe in allRecipes ?? System.Array.Empty<Recipe>())
@@ -166,7 +166,7 @@ public class CraftingManager : MonoBehaviour
         Item output = recipe.outputItem;
         Item craftedItem = CreateCraftedItem(output, blueprintStats);
 
-        if (!CanStoreCraftedOutput(craftedItem, recipe.outputAmount))
+        if (!CanStoreCraftedOutput(craftedItem, recipe.outputAmount, recipe.ingredients))
         {
             Debug.LogWarning($"⚠️ Nicht genug Platz für '{recipe.recipeName}' – Crafting abgebrochen, Zutaten bleiben erhalten.");
 
@@ -211,7 +211,7 @@ public class CraftingManager : MonoBehaviour
     private void EnsureReferences()
     {
         if (playerInventory == null)
-            playerInventory = FindAnyObjectByType<Inventory>();
+            playerInventory = Inventory.FindPlayerInventory();
 
         if (playerBlueprints == null)
             playerBlueprints = FindAnyObjectByType<PlayerBlueprints>();
@@ -231,7 +231,7 @@ public class CraftingManager : MonoBehaviour
         return craftedItem;
     }
 
-    private bool CanStoreCraftedOutput(Item craftedItem, int amount)
+    private bool CanStoreCraftedOutput(Item craftedItem, int amount, Recipe.Ingredient[] consumedIngredients)
     {
         if (craftedItem == null || amount <= 0 || playerInventory == null)
             return false;
@@ -241,7 +241,64 @@ public class CraftingManager : MonoBehaviour
             radialInventory.CanAddCrafted(craftedItem.buildingDefinition))
             return true;
 
-        return playerInventory.CanAddItem(craftedItem, amount, preferHotbar: true);
+        if (playerInventory.CanAddItem(craftedItem, amount, preferHotbar: true))
+            return true;
+
+        return CanAddAfterConsumingIngredients(craftedItem, amount, consumedIngredients);
+    }
+
+    private bool CanAddAfterConsumingIngredients(Item craftedItem, int amount, Recipe.Ingredient[] consumedIngredients)
+    {
+        if (consumedIngredients == null || consumedIngredients.Length == 0)
+            return false;
+
+        Dictionary<Item, int> remainingConsumption = new();
+        foreach (var ingredient in consumedIngredients)
+        {
+            if (ingredient?.item == null || ingredient.amount <= 0)
+                continue;
+
+            remainingConsumption.TryGetValue(ingredient.item, out int current);
+            remainingConsumption[ingredient.item] = current + ingredient.amount;
+        }
+
+        int maxStack = Mathf.Max(1, craftedItem.maxStack);
+        int remainingOutput = amount;
+
+        foreach (ItemStack stack in playerInventory.items)
+        {
+            if (stack?.item == null)
+            {
+                remainingOutput -= Mathf.Min(maxStack, remainingOutput);
+            }
+            else
+            {
+                int amountAfterConsumption = GetAmountAfterConsumption(stack, remainingConsumption);
+                if (amountAfterConsumption <= 0)
+                {
+                    remainingOutput -= Mathf.Min(maxStack, remainingOutput);
+                }
+                else if (stack.item == craftedItem && amountAfterConsumption < maxStack)
+                {
+                    remainingOutput -= Mathf.Min(maxStack - amountAfterConsumption, remainingOutput);
+                }
+            }
+
+            if (remainingOutput <= 0)
+                return true;
+        }
+
+        return false;
+    }
+
+    private int GetAmountAfterConsumption(ItemStack stack, Dictionary<Item, int> remainingConsumption)
+    {
+        if (stack?.item == null || !remainingConsumption.TryGetValue(stack.item, out int remaining) || remaining <= 0)
+            return stack?.amount ?? 0;
+
+        int consumedFromStack = Mathf.Min(stack.amount, remaining);
+        remainingConsumption[stack.item] = remaining - consumedFromStack;
+        return stack.amount - consumedFromStack;
     }
 
 }

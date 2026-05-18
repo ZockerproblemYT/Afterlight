@@ -17,8 +17,16 @@ public class PlayerController : MonoBehaviour
     public Transform cameraTransform;
 
     [Header("Pickup Settings")]
-    [Tooltip("Zeit in Sekunden zwischen zwei Harvest-Vorgängen beim Halten von E")]
+    [Tooltip("Time in seconds between hand pickup attempts while holding the pickup key.")]
     public float pickupInterval = 2.3f;
+
+    [Header("Tool Harvest Settings")]
+    [Tooltip("Range for tool harvesting in front of the camera.")]
+    public float toolHarvestRange = 1.8f;
+    [Tooltip("Radius for the tool harvest query so hits do not need to be pixel-perfect.")]
+    public float toolHarvestRadius = 0.12f;
+    [Tooltip("Time in seconds between tool harvest attempts while holding the tool key.")]
+    public float toolHarvestInterval = 1f;
 
     private Rigidbody rb;
     private Animator animator;
@@ -30,12 +38,18 @@ public class PlayerController : MonoBehaviour
     private bool isCrouching = false;
     private bool isSprinting = false;
     private bool isPickingUpHeld = false;
+    private bool isGatheringHeld = false;
 
     private float pickupTimer = 0f;
+    private float toolHarvestTimer = 0f;
     private float originalHeight;
     private float pitchRotation = 0f;
 
     private UIInteractionManager uiManager; // 🔹 Neue Referenz
+    private Inventory inventory;
+    private PlayerEquipment equipment;
+    private readonly RaycastHit[] toolHitBuffer = new RaycastHit[16];
+    private readonly Collider[] nearbyResourceBuffer = new Collider[32];
 
     private void Awake()
     {
@@ -43,6 +57,11 @@ public class PlayerController : MonoBehaviour
         capsule = GetComponent<CapsuleCollider>();
         animator = GetComponentInChildren<Animator>();
         uiManager = UIInteractionManager.Instance;
+        inventory = Inventory.FindPlayerInventory();
+        equipment = GetComponent<PlayerEquipment>();
+
+        if (equipment == null)
+            equipment = GetComponentInChildren<PlayerEquipment>();
 
         if (cameraTransform == null && Camera.main != null)
             cameraTransform = Camera.main.transform;
@@ -120,9 +139,17 @@ public class PlayerController : MonoBehaviour
         if (IsUIBlocked()) return;
 
         if (context.performed)
+        {
+            isGatheringHeld = true;
+            toolHarvestTimer = 0f;
             animator?.SetBool("isGathering", true);
+            TryHarvestNearbyResource();
+        }
         else if (context.canceled)
+        {
+            isGatheringHeld = false;
             animator?.SetBool("isGathering", false);
+        }
     }
 
     // --- HAND PICKUP ---
@@ -196,26 +223,76 @@ public class PlayerController : MonoBehaviour
                 TryPickupNearbyResource();
             }
         }
+
+        if (isGatheringHeld)
+        {
+            toolHarvestTimer += Time.deltaTime;
+
+            if (toolHarvestTimer >= toolHarvestInterval)
+            {
+                toolHarvestTimer = 0f;
+                TryHarvestNearbyResource();
+            }
+        }
     }
 
     // --- Harvest Logik ---
+    private void TryHarvestNearbyResource()
+    {
+        if (inventory == null)
+            inventory = Inventory.FindPlayerInventory();
+
+        if (equipment == null)
+            equipment = GetComponent<PlayerEquipment>() ?? GetComponentInChildren<PlayerEquipment>() ?? FindAnyObjectByType<PlayerEquipment>();
+
+        if (equipment == null || equipment.GetEquippedItem() == null)
+            return;
+
+        Vector3 origin = cameraTransform != null ? cameraTransform.position : transform.position + Vector3.up;
+        Vector3 direction = cameraTransform != null ? cameraTransform.forward : transform.forward;
+
+        int hitCount = Physics.SphereCastNonAlloc(origin, toolHarvestRadius, direction, toolHitBuffer, toolHarvestRange, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide);
+        ResourceNode closestNode = null;
+        float closestDistance = float.MaxValue;
+        Vector3 closestHitPoint = Vector3.zero;
+
+        for (int i = 0; i < hitCount; i++)
+        {
+            ResourceNode node = toolHitBuffer[i].collider.GetComponentInParent<ResourceNode>();
+            if (node != null &&
+                node.IsInHarvestRange(transform.position, 1.15f, toolHitBuffer[i].point) &&
+                toolHitBuffer[i].distance < closestDistance)
+            {
+                closestNode = node;
+                closestDistance = toolHitBuffer[i].distance;
+                closestHitPoint = toolHitBuffer[i].point;
+            }
+        }
+
+        if (closestNode != null)
+        {
+            closestNode.TryHarvest(equipment, inventory, transform.position, 1.15f, closestHitPoint, direction);
+            return;
+        }
+    }
+
     private void TryPickupNearbyResource()
     {
-        float pickupRange = 2.0f;
-        Collider[] hits = Physics.OverlapSphere(transform.position, pickupRange);
+        float pickupRange = 1.6f;
+        int hitCount = Physics.OverlapSphereNonAlloc(transform.position, pickupRange, nearbyResourceBuffer, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide);
 
-        foreach (Collider hit in hits)
+        for (int i = 0; i < hitCount; i++)
         {
-            ResourceNode node = hit.GetComponent<ResourceNode>();
+            ResourceNode node = nearbyResourceBuffer[i].GetComponentInParent<ResourceNode>();
             if (node != null && (node.requiredTool == ResourceToolType.Hand || node.requiredTool == ResourceToolType.Any))
             {
-                var inventory = FindAnyObjectByType<Inventory>();
+                if (inventory == null)
+                    inventory = Inventory.FindPlayerInventory();
+
                 node.InteractByPlayer(inventory);
                 return; // Nur einen Node gleichzeitig ernten
             }
         }
-
-        Debug.Log("🌿 Kein Busch in Reichweite zum Aufsammeln gefunden.");
     }
 
     // --- MOVEMENT ---

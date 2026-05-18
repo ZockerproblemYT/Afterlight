@@ -10,11 +10,22 @@ public class IngredientRow : MonoBehaviour
 
     public void Setup(Item item, int requiredAmount)
     {
-        icon.texture = item.iconMaterial.mainTexture;
-        icon.material = item.iconMaterial;
-        nameText.text = item.itemName;
+        if (item == null)
+            return;
 
-        int currentAmount = FindAnyObjectByType<Inventory>().GetAmountOf(item);
-        amountText.text = $"{currentAmount} / {requiredAmount}";
+        if (icon != null && item.iconMaterial != null)
+        {
+            icon.texture = item.iconMaterial.mainTexture;
+            icon.material = item.iconMaterial;
+        }
+
+        if (nameText != null)
+            nameText.text = item.itemName;
+
+        Inventory inventory = Inventory.FindPlayerInventory();
+        int currentAmount = inventory != null ? inventory.GetAmountOf(item) : 0;
+
+        if (amountText != null)
+            amountText.text = $"{currentAmount} / {requiredAmount}";
     }
 }

@@ -25,7 +25,7 @@ public class HotbarUI : MonoBehaviour
     {
         Instance = this;
 
-        inventory = FindAnyObjectByType<Inventory>();
+        inventory = Inventory.FindPlayerInventory();
 
         if (inventory == null)
         {

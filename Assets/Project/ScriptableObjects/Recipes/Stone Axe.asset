@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9442fa1e05469d548932476f80ad3fb0, type: 3}
+  m_Name: Stone Axe
+  m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  recipeName: Stone Axe
+  outputItem: {fileID: 11400000, guid: a935e770ad6358943b1dd0fafa916e21, type: 2}
+  outputAmount: 1
+  ingredients:
+  - item: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
+    amount: 20
+  - item: {fileID: 11400000, guid: 9e7450dbce87f2146a2e4e7029d2fd5a, type: 2}
+    amount: 20
+  - item: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+    amount: 15
+  learnedAtStart: 1
+  craftingStation: 0
+  processingTime: 5

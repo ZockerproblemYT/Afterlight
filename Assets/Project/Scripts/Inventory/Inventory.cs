@@ -1,53 +1,58 @@
 using System.Collections.Generic;
-using UnityEngine;
 using System.Linq;
+using UnityEngine;
 
 public class Inventory : MonoBehaviour, ISlotContainer
 {
-    [Header("📦 Inventar Einstellungen")]
+    [Header("Inventory Settings")]
     public int maxSlots = 30;
 
-    [Tooltip("Start-Items (werden automatisch ab Slot 8 eingefügt)")]
+    [Tooltip("Start items are inserted from slot 8 for player inventories.")]
     public List<ItemStack> defaultStartItems = new();
 
     [HideInInspector]
     public List<ItemStack> items = new();
 
-    [Tooltip("Gibt an, ob dies das Spieler-Inventar ist (Hotbar + Start-Items)")]
+    [Tooltip("Marks this as the player inventory with hotbar slots.")]
     public bool isPlayerInventory = false;
 
-    [Tooltip("Gibt an, ob dies ein Container (z. B. Kiste) ist.")]
+    [Tooltip("Marks this as a container inventory, for example a chest.")]
     public bool isContainerInventory = false;
 
     public delegate void InventoryChanged(List<ItemStack> items);
     public event InventoryChanged OnInventoryChanged;
 
+    private bool hasInitializedSlots;
+
     private void Start()
     {
-        int totalSlots = isPlayerInventory ? 8 + maxSlots : maxSlots;
-        items = new List<ItemStack>(new ItemStack[totalSlots]);
-
-        if (isPlayerInventory && defaultStartItems != null && defaultStartItems.Count > 0)
-        {
-            int index = 8;
-            foreach (var stack in defaultStartItems)
-            {
-                if (stack?.item != null && index < totalSlots)
-                {
-                    items[index] = new ItemStack(stack.item, stack.amount);
-                    index++;
-                }
-            }
-        }
-
-        Debug.Log($"{gameObject.name} → Inventory initialisiert mit {items.Count} Slots.");
+        EnsureInitialized();
         NotifyChange();
     }
 
-    public void NotifyChange() => OnInventoryChanged?.Invoke(items);
+    public static Inventory FindPlayerInventory()
+    {
+        Inventory[] inventories = FindObjectsByType<Inventory>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+
+        foreach (Inventory inventory in inventories)
+        {
+            if (inventory != null && inventory.isPlayerInventory)
+                return inventory;
+        }
+
+        return inventories.Length > 0 ? inventories[0] : null;
+    }
+
+    public void NotifyChange()
+    {
+        EnsureInitialized();
+        OnInventoryChanged?.Invoke(items);
+    }
 
     public bool CanAddItem(Item item, int amount = 1, bool preferHotbar = false)
     {
+        EnsureInitialized();
+
         if (item == null || amount <= 0)
             return false;
 
@@ -84,9 +89,11 @@ public class Inventory : MonoBehaviour, ISlotContainer
 
     public bool AddItem(Item item, int amount = 1, bool preferHotbar = false)
     {
+        EnsureInitialized();
+
         if (!CanAddItem(item, amount, preferHotbar))
         {
-            Debug.LogWarning($"❌ Kein Platz im Inventar ({name}).");
+            Debug.LogWarning($"No inventory space in {name}.");
             return false;
         }
 
@@ -135,25 +142,15 @@ public class Inventory : MonoBehaviour, ISlotContainer
         return false;
     }
 
-    private List<(int, int)> GetSlotRanges(bool preferHotbar)
+    public int GetAmountOf(Item item)
     {
-        if (!isPlayerInventory)
-            return new List<(int, int)> { (0, items.Count) };
-
-        int hotbarEnd = Mathf.Min(8, items.Count);
-        var hotbarRange = (0, hotbarEnd);
-        var inventoryRange = (hotbarEnd, items.Count);
-
-        return preferHotbar
-            ? new List<(int, int)> { hotbarRange, inventoryRange }
-            : new List<(int, int)> { inventoryRange, hotbarRange };
+        EnsureInitialized();
+        return items.Where(i => i != null && i.item == item).Sum(i => i.amount);
     }
-
-    public int GetAmountOf(Item item) =>
-        items.Where(i => i != null && i.item == item).Sum(i => i.amount);
 
     public bool RemoveItem(Item item, int amount)
     {
+        EnsureInitialized();
         bool changed = false;
 
         for (int i = 0; i < items.Count; i++)
@@ -167,14 +164,12 @@ public class Inventory : MonoBehaviour, ISlotContainer
                     changed = true;
                     break;
                 }
-                else
-                {
-                    amount -= stack.amount;
-                    items[i] = null;
-                    changed = true;
-                    if (amount <= 0)
-                        break;
-                }
+
+                amount -= stack.amount;
+                items[i] = null;
+                changed = true;
+                if (amount <= 0)
+                    break;
             }
         }
 
@@ -184,11 +179,16 @@ public class Inventory : MonoBehaviour, ISlotContainer
         return changed;
     }
 
-    public bool HasItem(Item item) =>
-        items.Any(i => i != null && i.item == item && i.amount > 0);
+    public bool HasItem(Item item)
+    {
+        EnsureInitialized();
+        return items.Any(i => i != null && i.item == item && i.amount > 0);
+    }
 
     public void ClearInventory()
     {
+        EnsureInitialized();
+
         for (int i = 0; i < items.Count; i++)
             items[i] = null;
 
@@ -197,6 +197,8 @@ public class Inventory : MonoBehaviour, ISlotContainer
 
     public void MoveItem(int fromIndex, int toIndex)
     {
+        EnsureInitialized();
+
         if (fromIndex < 0 || fromIndex >= items.Count ||
             toIndex < 0 || toIndex >= items.Count ||
             fromIndex == toIndex)
@@ -205,7 +207,8 @@ public class Inventory : MonoBehaviour, ISlotContainer
         var fromStack = items[fromIndex];
         var toStack = items[toIndex];
 
-        if (fromStack == null) return;
+        if (fromStack == null)
+            return;
 
         if (toStack != null && fromStack.item == toStack.item && fromStack.item.maxStack > 1)
         {
@@ -229,6 +232,7 @@ public class Inventory : MonoBehaviour, ISlotContainer
 
     public bool HasTemporaryBlueprint(Recipe recipe)
     {
+        EnsureInitialized();
         return items.Any(stack =>
             stack != null &&
             stack.item != null &&
@@ -239,6 +243,7 @@ public class Inventory : MonoBehaviour, ISlotContainer
 
     public Item FindBlueprintFor(Recipe recipe)
     {
+        EnsureInitialized();
         return items
             .Where(stack =>
                 stack != null &&
@@ -250,15 +255,138 @@ public class Inventory : MonoBehaviour, ISlotContainer
             .FirstOrDefault();
     }
 
-    // 📦 Für SlotUI-Zugriff (ISlotContainer)
-    public ItemStack GetItemStack(int index) => index >= 0 && index < items.Count ? items[index] : null;
+    public ItemStack GetItemStack(int index)
+    {
+        EnsureInitialized();
+        return index >= 0 && index < items.Count ? items[index] : null;
+    }
 
     public void SetItemStack(int index, ItemStack stack)
     {
+        EnsureInitialized();
+
         if (index >= 0 && index < items.Count)
         {
             items[index] = stack;
             NotifyChange();
         }
+    }
+
+    public void SortByNameAscending()
+    {
+        SortSlots((a, b) => string.Compare(GetItemDisplayName(a), GetItemDisplayName(b), System.StringComparison.OrdinalIgnoreCase));
+    }
+
+    public void SortByNameDescending()
+    {
+        SortSlots((a, b) => string.Compare(GetItemDisplayName(b), GetItemDisplayName(a), System.StringComparison.OrdinalIgnoreCase));
+    }
+
+    public void SortByWeight()
+    {
+        SortSlots((a, b) =>
+        {
+            int weightCompare = GetStackWeight(b).CompareTo(GetStackWeight(a));
+            return weightCompare != 0
+                ? weightCompare
+                : string.Compare(GetItemDisplayName(a), GetItemDisplayName(b), System.StringComparison.OrdinalIgnoreCase);
+        });
+    }
+
+    private void EnsureInitialized()
+    {
+        if (hasInitializedSlots)
+            return;
+
+        int totalSlots = isPlayerInventory ? 8 + maxSlots : maxSlots;
+        if (items == null)
+            items = new List<ItemStack>();
+
+        if (items.Count != totalSlots)
+        {
+            var existingItems = items.Where(stack => stack?.item != null && stack.amount > 0).ToList();
+            items = new List<ItemStack>(new ItemStack[totalSlots]);
+
+            int index = isPlayerInventory ? 8 : 0;
+            foreach (var stack in existingItems)
+            {
+                if (index >= items.Count)
+                    break;
+
+                items[index] = stack;
+                index++;
+            }
+        }
+
+        if (isPlayerInventory && defaultStartItems != null && defaultStartItems.Count > 0)
+        {
+            int index = 8;
+            foreach (var stack in defaultStartItems)
+            {
+                if (stack?.item == null)
+                    continue;
+
+                while (index < items.Count && items[index] != null)
+                    index++;
+
+                if (index >= items.Count)
+                    break;
+
+                items[index] = new ItemStack(stack.item, stack.amount);
+                index++;
+            }
+        }
+
+        Debug.Log($"{gameObject.name} -> Inventory initialized with {items.Count} slots.");
+        hasInitializedSlots = true;
+    }
+
+    private List<(int, int)> GetSlotRanges(bool preferHotbar)
+    {
+        if (!isPlayerInventory)
+            return new List<(int, int)> { (0, items.Count) };
+
+        int hotbarEnd = Mathf.Min(8, items.Count);
+        var hotbarRange = (0, hotbarEnd);
+        var inventoryRange = (hotbarEnd, items.Count);
+
+        return preferHotbar
+            ? new List<(int, int)> { hotbarRange, inventoryRange }
+            : new List<(int, int)> { inventoryRange, hotbarRange };
+    }
+
+    private void SortSlots(System.Comparison<ItemStack> comparison)
+    {
+        EnsureInitialized();
+
+        int startIndex = isPlayerInventory ? Mathf.Min(8, items.Count) : 0;
+        int slotCount = items.Count - startIndex;
+        if (slotCount <= 1)
+            return;
+
+        List<ItemStack> sortedStacks = items
+            .Skip(startIndex)
+            .Where(stack => stack?.item != null && stack.amount > 0)
+            .ToList();
+
+        sortedStacks.Sort(comparison);
+
+        for (int i = 0; i < slotCount; i++)
+            items[startIndex + i] = i < sortedStacks.Count ? sortedStacks[i] : null;
+
+        NotifyChange();
+    }
+
+    private string GetItemDisplayName(ItemStack stack)
+    {
+        if (stack?.item == null)
+            return string.Empty;
+
+        return !string.IsNullOrWhiteSpace(stack.item.itemName) ? stack.item.itemName : stack.item.name;
+    }
+
+    private float GetStackWeight(ItemStack stack)
+    {
+        return stack?.item != null ? Mathf.Max(0f, stack.item.weight) * Mathf.Max(1, stack.amount) : 0f;
     }
 }

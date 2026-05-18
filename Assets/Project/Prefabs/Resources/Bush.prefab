@@ -71,6 +71,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a58058b1f3bd19042b580d494fc7e3ff, type: 3}
       insertIndex: -1
       addedObject: {fileID: -7985156513958997729}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a58058b1f3bd19042b580d494fc7e3ff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4246109625766794088}
   m_SourcePrefab: {fileID: 100100000, guid: a58058b1f3bd19042b580d494fc7e3ff, type: 3}
 --- !u!1 &4246109625766794087 stripped
 GameObject:
@@ -99,3 +102,22 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &4246109625766794088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4246109625766794087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66cfb3a2a16ec0f4eaf2da3691e83c4f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceNode
+  requiredTool: 1
+  drops:
+  - item: {fileID: 11400000, guid: 14c7cbbb85457f946b56d684cb2c13b5, type: 2}
+    minAmount: 3
+    maxAmount: 12
+    chance: 1
+  cooldown: 1

@@ -14,25 +14,33 @@ public class ToolHitbox : MonoBehaviour
     }
 
     private void OnTriggerEnter(Collider other)
-{
-    if (animator != null)
     {
-        // Werkzeug-Schlag
+        if (animator == null)
+            animator = GetComponentInParent<Animator>();
+
+        if (equipment == null)
+            equipment = FindFirstObjectByType<PlayerEquipment>();
+
+        if (inventory == null)
+            inventory = FindFirstObjectByType<Inventory>();
+
+        if (animator == null)
+            return;
+
+        ResourceNode node = other.GetComponentInParent<ResourceNode>();
+        if (node == null)
+            return;
+
         if (animator.GetBool("isGathering"))
         {
-            ResourceNode node = other.GetComponent<ResourceNode>();
-            if (node != null)
-                node.Interact(equipment, inventory);
+            node.Interact(equipment, inventory);
+            return;
         }
 
-        // Hand-Sammeln (z. B. Busch)
-        else if (animator.GetBool("isPickingUp"))
+        if (animator.GetBool("isPickingUp") &&
+            (node.requiredTool == ResourceToolType.Hand || node.requiredTool == ResourceToolType.Any))
         {
-            ResourceNode node = other.GetComponent<ResourceNode>();
-            if (node != null && (node.requiredTool == ResourceToolType.Hand || node.requiredTool == ResourceToolType.Any))
-                node.InteractByPlayer(inventory);
+            node.InteractByPlayer(inventory);
         }
     }
-}
-
 }
