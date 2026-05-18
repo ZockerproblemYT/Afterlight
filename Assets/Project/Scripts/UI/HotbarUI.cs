@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,6 +9,8 @@ public class HotbarUI : MonoBehaviour
     public GameObject hotbarSlotPrefab;
     public int slotCount = 8;
     public RawImage dragIcon;
+
+    public event Action<int> OnSelectedSlotChanged;
 
     private readonly List<SlotUI> slots = new();
 
@@ -49,6 +52,15 @@ public class HotbarUI : MonoBehaviour
 
     private void Update()
     {
+        if (IsSelectionBlocked())
+            return;
+
+        HandleNumberKeySelection();
+        HandleMouseWheelSelection();
+    }
+
+    private void HandleNumberKeySelection()
+    {
         for (int i = 0; i < slotCount; i++)
         {
             if (Input.GetKeyDown(KeyCode.Alpha1 + i))
@@ -56,6 +68,28 @@ public class HotbarUI : MonoBehaviour
                 SelectSlot(i);
             }
         }
+    }
+
+    private void HandleMouseWheelSelection()
+    {
+        float scroll = Input.mouseScrollDelta.y;
+        if (Mathf.Approximately(scroll, 0f) || slots.Count == 0)
+            return;
+
+        int direction = scroll > 0f ? -1 : 1;
+        int nextIndex = selectedIndex < 0 ? 0 : selectedIndex + direction;
+        nextIndex = (nextIndex + slots.Count) % slots.Count;
+
+        SelectSlot(nextIndex);
+    }
+
+    private bool IsSelectionBlocked()
+    {
+        bool panelOpen = UIInteractionManager.Instance != null && UIInteractionManager.Instance.IsAnyPanelOpen();
+        bool cursorUIOpen = UICursorHandler.OpenUIPanelCount > 0 ||
+                            (UICursorHandler.Instance != null && UICursorHandler.Instance.IsCursorActive);
+
+        return panelOpen || cursorUIOpen;
     }
 
     private void GenerateSlots()
@@ -114,11 +148,19 @@ public class HotbarUI : MonoBehaviour
         return index >= 0 && index < slots.Count ? slots[index] : null;
     }
 
-    private void SelectSlot(int index)
+    public void SelectSlot(int index)
     {
+        if (index < 0 || index >= slots.Count)
+            return;
+
+        if (selectedIndex == index)
+            return;
+
         selectedIndex = index;
 
         for (int i = 0; i < slots.Count; i++)
             slots[i].SetSelected(i == selectedIndex);
+
+        OnSelectedSlotChanged?.Invoke(selectedIndex);
     }
 }
