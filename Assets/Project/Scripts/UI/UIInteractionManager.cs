@@ -119,17 +119,7 @@ public class UIInteractionManager : MonoBehaviour
         }
 
         if (!entry.keepOtherPanelsOpen)
-        {
-            foreach (var other in extraPanels)
-            {
-                if (other.panel != null)
-                    other.panel.gameObject.SetActive(false);
-
-                foreach (var add in other.additionalPanelsToOpen)
-                    if (add != null)
-                        add.gameObject.SetActive(false);
-            }
-        }
+            CloseOtherPanels(entry);
 
         OpenPanel(entry.panel);
 
@@ -151,37 +141,77 @@ public class UIInteractionManager : MonoBehaviour
     }
 
     public void OpenPanelByNameWithContext(string name, Furnace furnace)
-{
-    var entry = extraPanels.Find(p => p.panelName == name);
-    if (entry == null || entry.panel == null)
     {
-        Debug.LogWarning($"❌ Kein gültiges Panel mit Namen '{name}' gefunden!");
-        return;
-    }
-
-    OpenPanel(entry.panel);
-
-    // Versuche Furnace zu verbinden
-    var furnaceUI = entry.panel.GetComponent<FurnaceUI>();
-    if (furnaceUI != null && furnace != null)
-    {
-        furnaceUI.connectedFurnace = furnace;
-        furnace.RegisterUI(furnaceUI);
-        furnaceUI.UpdateUI();
-    }
-
-    foreach (var add in entry.additionalPanelsToOpen)
-    {
-        if (add != null)
+        var entry = extraPanels.Find(p => p.panelName == name);
+        if (entry == null || entry.panel == null)
         {
-            add.gameObject.SetActive(true);
-            StartFade(add, true);
+            Debug.LogWarning($"❌ Kein gültiges Panel mit Namen '{name}' gefunden!");
+            return;
+        }
+
+        if (!entry.keepOtherPanelsOpen)
+            CloseOtherPanels(entry);
+
+        OpenPanel(entry.panel);
+
+        BindFurnaceUI(entry, furnace);
+
+        foreach (var add in entry.additionalPanelsToOpen)
+        {
+            if (add != null)
+            {
+                add.gameObject.SetActive(true);
+                StartFade(add, true);
+            }
+        }
+
+        SetCursorAndCameraState(true);
+    }
+
+    private void CloseOtherPanels(UIPanelEntry activeEntry)
+    {
+        foreach (var other in extraPanels)
+        {
+            if (other == activeEntry)
+                continue;
+
+            if (other.panel != null)
+                other.panel.gameObject.SetActive(false);
+
+            foreach (var add in other.additionalPanelsToOpen)
+                if (add != null)
+                    add.gameObject.SetActive(false);
         }
     }
 
-    SetCursorAndCameraState(true);
-}
+    private void BindFurnaceUI(UIPanelEntry entry, Furnace furnace)
+    {
+        if (entry == null || furnace == null)
+            return;
 
+        var furnaceUI = entry.panel != null ? entry.panel.GetComponentInChildren<FurnaceUI>(true) : null;
+
+        if (furnaceUI == null)
+        {
+            foreach (var add in entry.additionalPanelsToOpen)
+            {
+                if (add == null)
+                    continue;
+
+                furnaceUI = add.GetComponentInChildren<FurnaceUI>(true);
+                if (furnaceUI != null)
+                    break;
+            }
+        }
+
+        if (furnaceUI == null)
+        {
+            Debug.LogWarning($"⚠️ Kein FurnaceUI im Panel '{entry.panelName}' gefunden.");
+            return;
+        }
+
+        furnaceUI.BindFurnace(furnace);
+    }
 
     private void TryBindChestInventory()
     {
