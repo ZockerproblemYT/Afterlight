@@ -49,8 +49,9 @@ public class ItemEditor : Editor
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("📘 Blueprint‑Einstellungen", EditorStyles.boldLabel);
 
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("unlocksRecipes"), new GUIContent("🔓 Freischaltbare Rezepte"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("isEngram"), new GUIContent("📚 Engramm (dauerhaft lernbar)"));
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("unlocksRecipes"), new GUIContent("🔓 Rezepte"));
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("blueprintUnlockMode"), new GUIContent("📚 Blueprint-Ausführung"));
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("researchCategory"), new GUIContent("🔬 Research-Kategorie"));
             EditorGUILayout.PropertyField(serializedObject.FindProperty("rarity"), new GUIContent("🏅 Seltenheit"));
 
             EditorGUILayout.Space();

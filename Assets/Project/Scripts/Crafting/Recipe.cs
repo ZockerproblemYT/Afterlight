@@ -25,16 +25,10 @@ public class Recipe : ScriptableObject
     [Tooltip("Liste der Zutaten für dieses Rezept.")]
     public Ingredient[] ingredients;
 
-    [Header("🔓 Freischaltung & Research")]
+    [Header("🔓 Freischaltung")]
     [FormerlySerializedAs("isUnlocked")]
-    [Tooltip("Ob das Rezept beim Spielstart bereits gelernt ist (z. B. Basisrezepte).")]
+    [Tooltip("Ob das Rezept beim Spielstart bereits gelernt ist (z. B. Basisrezepte). Research-Regeln liegen auf Blueprint-Items.")]
     public bool learnedAtStart = false;
-
-    [Tooltip("Ob ein nicht gelerntes Rezept im Research-Panel auftaucht und dort erforscht werden kann.")]
-    public bool canBeResearched = true;
-
-    [Tooltip("Kategorie, unter der das Rezept im Research-Panel einsortiert wird.")]
-    public ResearchCategory researchCategory = ResearchCategory.Basics;
 
     [Header("🛠 Crafting‑Bedingungen")]
     [Tooltip("Wo dieses Rezept gecraftet werden kann.")]
@@ -52,16 +46,4 @@ public enum CraftingStation
     Workbench,
     Furnace,
     Anvil
-}
-
-public enum ResearchCategory
-{
-    Basics,
-    Tools,
-    Building,
-    CraftingStations,
-    Resources,
-    Weapons,
-    Armor,
-    Other
 }
