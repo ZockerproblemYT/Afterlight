@@ -3,102 +3,64 @@ using UnityEngine;
 public class UICursorHandler : MonoBehaviour
 {
     public static UICursorHandler Instance { get; private set; }
+    public static int OpenUIPanelCount { get; private set; }
 
-    private bool cursorActive = false;
-    public static int OpenUIPanelCount = 0;
+    private bool cursorActive;
 
     public bool IsCursorActive => cursorActive;
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
+        if (Instance == null || Instance == this)
         {
-            Destroy(gameObject);
+            Instance = this;
+            ApplyCursorState();
             return;
         }
 
-        Instance = this;
+        Destroy(gameObject);
     }
 
     private void Update()
     {
-        bool anyPanelOpen = OpenUIPanelCount > 0;
-
-        if (anyPanelOpen && !cursorActive)
-        {
-            EnableCursor();
-        }
-        else if (!anyPanelOpen && cursorActive)
-        {
-            DisableCursor();
-        }
-    }
-
-    private void EnableCursor()
-    {
-        Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.None;
-        cursorActive = true;
-        Debug.Log("🖱 Cursor aktiviert – ein UI ist geöffnet.");
-    }
-
-    private void DisableCursor()
-    {
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
-        cursorActive = false;
-        Debug.Log("🖱 Cursor deaktiviert – kein UI offen.");
-    }
-
-    private static void UpdateCursorState()
-    {
-        if (Instance == null)
-        {
-            Debug.LogWarning("⚠️ Kein UICursorHandler (Instance) gefunden!");
-            return;
-        }
-
-        bool shouldEnable = OpenUIPanelCount > 0;
-
-        if (shouldEnable && !Instance.cursorActive)
-        {
-            Instance.CursorEnable();
-        }
-        else if (!shouldEnable && Instance.cursorActive)
-        {
-            Instance.CursorDisable();
-        }
+        // Fallback, falls ein Panel in der Szene deaktiviert wird, ohne RegisterUIClose() aufzurufen.
+        ApplyCursorState();
     }
 
     public static void RegisterUIOpen()
     {
         OpenUIPanelCount++;
         Debug.Log($"🔓 UI geöffnet – Aktive Panels: {OpenUIPanelCount}");
+
         if (OpenUIPanelCount > 10)
             Debug.LogWarning("⚠️ OpenUIPanelCount ungewöhnlich hoch – mögliche Doppelregistrierung.");
-        UpdateCursorState();
+
+        Instance?.ApplyCursorState();
     }
 
     public static void RegisterUIClose()
     {
         OpenUIPanelCount = Mathf.Max(0, OpenUIPanelCount - 1);
         Debug.Log($"🔒 UI geschlossen – Aktive Panels: {OpenUIPanelCount}");
-        UpdateCursorState();
+        Instance?.ApplyCursorState();
     }
 
-    private void CursorEnable()
+    private void ApplyCursorState()
     {
-        Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.None;
-        cursorActive = true;
-        Debug.Log("🖱 Cursor aktiviert (UpdateCursorState).");
+        SetCursorActive(OpenUIPanelCount > 0);
     }
 
-    private void CursorDisable()
+    private void SetCursorActive(bool active)
     {
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
-        cursorActive = false;
-        Debug.Log("🖱 Cursor deaktiviert (UpdateCursorState).");
+        if (cursorActive == active)
+            return;
+
+        Cursor.visible = active;
+        Cursor.lockState = active ? CursorLockMode.None : CursorLockMode.Locked;
+        cursorActive = active;
+
+        Debug.Log(active
+            ? "🖱 Cursor aktiviert – ein UI ist geöffnet."
+            : "🖱 Cursor deaktiviert – kein UI offen.");
     }
 }
