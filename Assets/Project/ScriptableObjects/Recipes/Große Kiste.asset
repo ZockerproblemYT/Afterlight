@@ -22,4 +22,6 @@ MonoBehaviour:
     amount: 100
   - item: {fileID: 11400000, guid: 72214ffc32cb9e345ba8df9d3278a5a3, type: 2}
     amount: 10
-  isUnlocked: 1
+  learnedAtStart: 1
+  craftingStation: 2
+  processingTime: 5

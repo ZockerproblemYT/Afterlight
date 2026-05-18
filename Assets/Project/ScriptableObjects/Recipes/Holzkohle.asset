@@ -18,6 +18,6 @@ MonoBehaviour:
   ingredients:
   - item: {fileID: 11400000, guid: c0060c2b246236a4491dff4e134d812a, type: 2}
     amount: 1
-  isUnlocked: 1
+  learnedAtStart: 1
   craftingStation: 3
   processingTime: 5

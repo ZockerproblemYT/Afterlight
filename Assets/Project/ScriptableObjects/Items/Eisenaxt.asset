@@ -10,29 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 80a78a789fbcf584ab392ca8a1e1a9a8, type: 3}
-  m_Name: Metal Spitzhacke
+  m_Name: Eisenaxt
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemName: Metal Spitzhacke
+  itemName: 
   iconMaterial: {fileID: 0}
-  itemType: 7
+  itemType: 1
   toolType: 1
   description: 
   actionHint: 
   effect: 0
   effectValue: 0
   value: 0
-  maxStack: 1
+  maxStack: 0
   isCraftable: 0
   craftingCategory: 0
-  dropPrefab: {fileID: 0}
+  dropPrefab: {fileID: 5574056434682280140, guid: aa8e47ad3bdbd4443880fd239cbc224e, type: 3}
   buildingDefinition: {fileID: 0}
-  unlocksRecipes: []
-  blueprintUnlockMode: 0
-  researchCategory: 1
-  isEngram: 1
-  rarity: 0
-  durabilityMultiplier: 1
-  damageMultiplier: 1
-  speedMultiplier: 1
-  isFuel: 0
-  burnTime: 5
