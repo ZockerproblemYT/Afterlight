@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Eisenspitzhacke
   m_EditorClassIdentifier: Assembly-CSharp::Recipe
   recipeName: Eisenspitzhacke
-  outputItem: {fileID: 11400000, guid: bf3853f4ac579bd4baeab7b6aad76e20, type: 2}
+  outputItem: {fileID: 11400000, guid: 24016554f3f3c0b4cacd617b9cc23e23, type: 2}
   outputAmount: 1
   ingredients:
   - item: {fileID: 11400000, guid: 72214ffc32cb9e345ba8df9d3278a5a3, type: 2}
