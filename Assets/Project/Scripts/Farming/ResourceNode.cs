@@ -1,10 +1,5 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
-
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
 
 [RequireComponent(typeof(Collider))]
 [DisallowMultipleComponent]
@@ -35,12 +30,11 @@ public class ResourceNode : MonoBehaviour
     {
         if (!canHarvest || equipment == null) return;
 
-        string itemName = equipment.GetEquippedItemName();
-        var item = FindItemByName(itemName);
+        Item item = equipment.GetEquippedItem();
 
         if (item == null)
         {
-            Debug.LogWarning($"❗ Tool '{itemName}' nicht gefunden!");
+            Debug.LogWarning("❗ Kein Tool ausgeruestet!");
             return;
         }
 
@@ -121,27 +115,6 @@ public class ResourceNode : MonoBehaviour
     private bool IsToolAllowed(ResourceToolType tool)
     {
         return requiredTool == ResourceToolType.Any || requiredTool == tool;
-    }
-
-    private Item FindItemByName(string name)
-    {
-        if (string.IsNullOrEmpty(name)) return null;
-
-        // Erst im Resources-Ordner suchen
-        var item = Resources.LoadAll<Item>("").FirstOrDefault(i => i.name == name);
-        if (item != null) return item;
-
-#if UNITY_EDITOR
-        // Wenn im Editor: durchsucht alle Assets
-        string[] guids = AssetDatabase.FindAssets($"{name} t:Item");
-        if (guids.Length > 0)
-        {
-            string path = AssetDatabase.GUIDToAssetPath(guids[0]);
-            return AssetDatabase.LoadAssetAtPath<Item>(path);
-        }
-#endif
-
-        return null;
     }
 
     // --- Kollision mit ToolHitbox ---

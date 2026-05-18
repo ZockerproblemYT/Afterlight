@@ -25,3 +25,14 @@ MonoBehaviour:
   isCraftable: 1
   craftingCategory: 2
   dropPrefab: {fileID: 5574056434682280140, guid: aa8e47ad3bdbd4443880fd239cbc224e, type: 3}
+  equippedPrefab: {fileID: 2749339216716258155, guid: 3bf41467a4db56a468d0220545c85352, type: 3}
+  buildingDefinition: {fileID: 0}
+  unlocksRecipes: []
+  blueprintUnlockMode: 0
+  researchCategory: 0
+  rarity: 0
+  durabilityMultiplier: 1
+  damageMultiplier: 1
+  speedMultiplier: 1
+  isFuel: 0
+  burnTime: 5

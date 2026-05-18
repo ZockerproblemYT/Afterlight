@@ -26,6 +26,10 @@ public class Item : ScriptableObject
     [Header("🌍 World Drop Settings")]
     public GameObject dropPrefab;
 
+    [Header("Equipped Item Settings")]
+    [Tooltip("Prefab, das beim Ausruesten dieses Items am Player-Equipment-Socket angezeigt wird.")]
+    public GameObject equippedPrefab;
+
     [Header("🏗 Building Info")]
     public StructureDefinition buildingDefinition;
 

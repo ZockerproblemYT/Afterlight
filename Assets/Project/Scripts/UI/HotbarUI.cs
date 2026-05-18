@@ -19,6 +19,8 @@ public class HotbarUI : MonoBehaviour
     private Inventory inventory;
     private int selectedIndex = -1;
 
+    public int SelectedIndex => selectedIndex;
+
     private void Awake()
     {
         Instance = this;
@@ -123,6 +125,9 @@ public class HotbarUI : MonoBehaviour
         if (slots.Count == 0) return;
 
         SlotUIFactory.Refresh(slots, inventory);
+
+        if (selectedIndex >= 0 && selectedIndex < slots.Count)
+            OnSelectedSlotChanged?.Invoke(selectedIndex);
     }
 
     public void SetSlot(int index, ItemStack stack)
@@ -131,6 +136,9 @@ public class HotbarUI : MonoBehaviour
         {
             inventory.items[index] = stack;
             slots[index].SetStack(stack);
+
+            if (index == selectedIndex)
+                OnSelectedSlotChanged?.Invoke(selectedIndex);
         }
     }
 

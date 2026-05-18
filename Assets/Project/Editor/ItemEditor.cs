@@ -43,6 +43,14 @@ public class ItemEditor : Editor
             EditorGUILayout.PropertyField(serializedObject.FindProperty("maxStack"), new GUIContent("📦 Max Stack"));
         }
 
+        if (itemType == ItemType.Tool || itemType == ItemType.Weapon || itemType == ItemType.Clothing)
+        {
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Equipped Item", EditorStyles.boldLabel);
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("equippedPrefab"), new GUIContent("Equipped Prefab"));
+            EditorGUILayout.HelpBox("Dieses Prefab wird automatisch am Player-Equipment-Socket gespawnt und aktiviert, wenn das Item in der Hotbar ausgewaehlt ist.", MessageType.Info);
+        }
+
         // 📘 Blueprint
         if (itemType == ItemType.Blueprint)
         {

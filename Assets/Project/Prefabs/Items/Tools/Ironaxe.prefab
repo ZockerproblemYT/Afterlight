@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &7601985365412131667
+--- !u!1001 &5387594591366307476
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: d90a9cbdc756bf440975a9c73eb95469, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 16.888592
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d90a9cbdc756bf440975a9c73eb95469, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.0000002
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d90a9cbdc756bf440975a9c73eb95469, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.320587
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d90a9cbdc756bf440975a9c73eb95469, type: 3}
       propertyPath: m_LocalRotation.w
@@ -51,13 +51,33 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: d90a9cbdc756bf440975a9c73eb95469, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: e0014b023a0d7d44781752f5b7846311, type: 2}
+      objectReference: {fileID: 2100000, guid: 51b4fbd939d600f418fa2350069d252b, type: 2}
     - target: {fileID: 919132149155446097, guid: d90a9cbdc756bf440975a9c73eb95469, type: 3}
       propertyPath: m_Name
-      value: Meshy_AI_Bound_Axe_0518121628_texture
+      value: Ironaxe
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d90a9cbdc756bf440975a9c73eb95469, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -6873283652220811355}
   m_SourcePrefab: {fileID: 100100000, guid: d90a9cbdc756bf440975a9c73eb95469, type: 3}
+--- !u!1 &5045717604551451589 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d90a9cbdc756bf440975a9c73eb95469, type: 3}
+  m_PrefabInstance: {fileID: 5387594591366307476}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-6873283652220811355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5045717604551451589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56b5ad917d965254eaae847d67854fb0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToolHitbox

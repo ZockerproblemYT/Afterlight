@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1001 &3091427173398046266
+--- !u!1001 &3894952576154533419
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -22,23 +22,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7815c2f86988c2847b7cf5c6940fe895, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 16.100391
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7815c2f86988c2847b7cf5c6940fe895, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.99999976
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7815c2f86988c2847b7cf5c6940fe895, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.2783127
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7815c2f86988c2847b7cf5c6940fe895, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7815c2f86988c2847b7cf5c6940fe895, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.00000003774895
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7815c2f86988c2847b7cf5c6940fe895, type: 3}
       propertyPath: m_LocalRotation.y
@@ -46,11 +46,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7815c2f86988c2847b7cf5c6940fe895, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7815c2f86988c2847b7cf5c6940fe895, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 7815c2f86988c2847b7cf5c6940fe895, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -63,13 +63,33 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 7815c2f86988c2847b7cf5c6940fe895, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 2bb85ddc81773334b82f6c300982cb59, type: 2}
+      objectReference: {fileID: 2100000, guid: 89b4222f60031e743825b4eee4423f56, type: 2}
     - target: {fileID: 919132149155446097, guid: 7815c2f86988c2847b7cf5c6940fe895, type: 3}
       propertyPath: m_Name
-      value: Stonepickaxe_1020172747_texture
+      value: Stonepickaxe
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7815c2f86988c2847b7cf5c6940fe895, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -4662014054073518230}
   m_SourcePrefab: {fileID: 100100000, guid: 7815c2f86988c2847b7cf5c6940fe895, type: 3}
+--- !u!1 &4236989406485136250 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 7815c2f86988c2847b7cf5c6940fe895, type: 3}
+  m_PrefabInstance: {fileID: 3894952576154533419}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-4662014054073518230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4236989406485136250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56b5ad917d965254eaae847d67854fb0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToolHitbox

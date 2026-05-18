@@ -16,7 +16,7 @@ MonoBehaviour:
   iconMaterial: {fileID: 2100000, guid: ba34be6c60edc6b40a390a73326822f6, type: 2}
   itemType: 2
   toolType: 2
-  description: Robuste Axt aus Eisen zum Fällen von Bäumen.
+  description: "Robuste Axt aus Eisen zum F\xE4llen von B\xE4umen."
   actionHint: Press O to Drop
   effect: 0
   effectValue: 0
@@ -25,4 +25,14 @@ MonoBehaviour:
   isCraftable: 1
   craftingCategory: 2
   dropPrefab: {fileID: 5574056434682280140, guid: aa8e47ad3bdbd4443880fd239cbc224e, type: 3}
+  equippedPrefab: {fileID: 7331513539184987650, guid: 560f9bda12326534793a2b437bb0332c, type: 3}
   buildingDefinition: {fileID: 0}
+  unlocksRecipes: []
+  blueprintUnlockMode: 0
+  researchCategory: 0
+  rarity: 0
+  durabilityMultiplier: 1
+  damageMultiplier: 1
+  speedMultiplier: 1
+  isFuel: 0
+  burnTime: 5
