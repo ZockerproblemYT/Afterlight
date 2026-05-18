@@ -83,22 +83,17 @@ public class FurnaceUI : MonoBehaviour
 
         for (int i = 0; i < connectedFurnace.fuelSlots.Count; i++)
         {
-            GameObject go = Instantiate(slotUIPrefab, fuelParent);
-            SlotUI slotUI = go.GetComponent<SlotUI>();
-            slotUI.slotIndex = i;
-            slotUI.slotContainer = connectedFurnace;
-            fuelSlotUIs.Add(slotUI);
-            go.name = $"FuelSlot_{i}";
+            SlotUI slotUI = SlotUIFactory.Create(slotUIPrefab, fuelParent, i, connectedFurnace, name: $"FuelSlot_{i}");
+            if (slotUI != null)
+                fuelSlotUIs.Add(slotUI);
         }
 
         for (int j = 0; j < connectedFurnace.processSlots.Count; j++)
         {
-            GameObject go = Instantiate(slotUIPrefab, processParent);
-            SlotUI slotUI = go.GetComponent<SlotUI>();
-            slotUI.slotIndex = j + connectedFurnace.fuelSlots.Count;
-            slotUI.slotContainer = connectedFurnace;
-            processSlotUIs.Add(slotUI);
-            go.name = $"ProcessSlot_{j}";
+            int slotIndex = j + connectedFurnace.fuelSlots.Count;
+            SlotUI slotUI = SlotUIFactory.Create(slotUIPrefab, processParent, slotIndex, connectedFurnace, name: $"ProcessSlot_{j}");
+            if (slotUI != null)
+                processSlotUIs.Add(slotUI);
         }
 
         Debug.Log($"[FurnaceUI] Slots generated successfully: Fuel={fuelSlotUIs.Count}, Process={processSlotUIs.Count}");
@@ -107,10 +102,10 @@ public class FurnaceUI : MonoBehaviour
     private void RebindSlots()
     {
         foreach (var slot in fuelSlotUIs)
-            slot.slotContainer = connectedFurnace;
+            SlotUIFactory.Bind(slot, slot.slotIndex, connectedFurnace, slot.dragIcon);
 
         foreach (var slot in processSlotUIs)
-            slot.slotContainer = connectedFurnace;
+            SlotUIFactory.Bind(slot, slot.slotIndex, connectedFurnace, slot.dragIcon);
     }
 
     private IEnumerator AssignDragIconDelayed()
@@ -134,11 +129,8 @@ public class FurnaceUI : MonoBehaviour
             yield break;
         }
 
-        foreach (var slot in fuelSlotUIs)
-            slot.dragIcon = dragIcon;
-
-        foreach (var slot in processSlotUIs)
-            slot.dragIcon = dragIcon;
+        SlotUIFactory.SetDragIcon(fuelSlotUIs, dragIcon);
+        SlotUIFactory.SetDragIcon(processSlotUIs, dragIcon);
 
         Debug.Log("[FurnaceUI] ✅ DragIcon erfolgreich an alle Slots zugewiesen (inkl. inaktiver Objekte).");
     }
@@ -221,16 +213,7 @@ public class FurnaceUI : MonoBehaviour
             return;
         }
 
-        foreach (var slotUI in fuelSlotUIs)
-        {
-            var stack = connectedFurnace.GetItemStack(slotUI.slotIndex);
-            slotUI.SetStackSilently(stack);
-        }
-
-        foreach (var slotUI in processSlotUIs)
-        {
-            var stack = connectedFurnace.GetItemStack(slotUI.slotIndex);
-            slotUI.SetStackSilently(stack);
-        }
+        SlotUIFactory.Refresh(fuelSlotUIs, connectedFurnace);
+        SlotUIFactory.Refresh(processSlotUIs, connectedFurnace);
     }
 }
