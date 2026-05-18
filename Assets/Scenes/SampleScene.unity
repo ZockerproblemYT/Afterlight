@@ -61040,8 +61040,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3ce5ab9b29a4c724e931deda0c5fbf91, type: 2}
   - {fileID: 11400000, guid: f84b485aac1e7bd478d91c3de4af4240, type: 2}
   - {fileID: 11400000, guid: c8f1d1ab07e0c6243b4a66f069a11490, type: 2}
+  - {fileID: 11400000, guid: b53357460ace6144ba7199f7fa13a971, type: 2}
+  - {fileID: 11400000, guid: 1dbda6bb01518aa4baf3114bec258c86, type: 2}
   allBlueprints:
   - {fileID: 11400000, guid: bf3853f4ac579bd4baeab7b6aad76e20, type: 2}
+  - {fileID: 11400000, guid: 5adf260e2a85e674eac216dfac1fc7c3, type: 2}
   radialInventory: {fileID: 596710787}
 --- !u!114 &778505667
 MonoBehaviour:
