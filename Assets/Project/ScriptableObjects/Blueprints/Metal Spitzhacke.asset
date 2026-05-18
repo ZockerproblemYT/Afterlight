@@ -27,6 +27,8 @@ MonoBehaviour:
   dropPrefab: {fileID: 0}
   buildingDefinition: {fileID: 0}
   unlocksRecipes: []
+  blueprintUnlockMode: 0
+  researchCategory: 1
   isEngram: 1
   rarity: 0
   durabilityMultiplier: 1

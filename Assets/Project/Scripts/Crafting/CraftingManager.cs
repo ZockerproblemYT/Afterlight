@@ -7,6 +7,9 @@ public class CraftingManager : MonoBehaviour
     [Header("⚒️ Crafting System")]
     public Recipe[] allRecipes;
 
+    [Tooltip("Blueprint-Item-ScriptableObjects, die im Research-Panel angezeigt werden können.")]
+    public Item[] allBlueprints;
+
     [Header("📦 References")]
     public RadialInventory radialInventory;   // für das Building-System
     private Inventory playerInventory;
@@ -36,6 +39,11 @@ public class CraftingManager : MonoBehaviour
     public IReadOnlyList<Recipe> GetAllRecipes()
     {
         return allRecipes ?? System.Array.Empty<Recipe>();
+    }
+
+    public IReadOnlyList<Item> GetAllBlueprints()
+    {
+        return allBlueprints ?? System.Array.Empty<Item>();
     }
 
     public bool IsRecipeUnlocked(Recipe recipe)
@@ -70,6 +78,40 @@ public class CraftingManager : MonoBehaviour
             Debug.Log($"🔓 Rezept für diese Session freigeschaltet: {recipe.recipeName}");
 
         return added;
+    }
+
+    public bool UnlockBlueprint(Item blueprint)
+    {
+        if (!CanResearchBlueprint(blueprint))
+            return false;
+
+        if (playerBlueprints == null)
+            playerBlueprints = FindAnyObjectByType<PlayerBlueprints>();
+
+        if (playerBlueprints != null)
+            return playerBlueprints.UnlockBlueprint(blueprint);
+
+        bool unlockedAny = false;
+        foreach (var recipe in blueprint.unlocksRecipes ?? System.Array.Empty<Recipe>())
+        {
+            if (recipe == null || recipe.learnedAtStart)
+                continue;
+
+            unlockedAny |= runtimeUnlockedRecipes.Add(recipe);
+        }
+
+        if (unlockedAny)
+            Debug.Log($"🔓 Blueprint für diese Session erforscht: {blueprint.itemName}");
+
+        return unlockedAny;
+    }
+
+    public bool CanResearchBlueprint(Item blueprint)
+    {
+        return blueprint != null &&
+            blueprint.IsLearnableBlueprint &&
+            blueprint.unlocksRecipes != null &&
+            blueprint.unlocksRecipes.Any(recipe => recipe != null && !IsRecipeUnlocked(recipe));
     }
 
     public List<Recipe> GetAvailableRecipes()
