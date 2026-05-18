@@ -12,17 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80a78a789fbcf584ab392ca8a1e1a9a8, type: 3}
   m_Name: Eisenaxt
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemName: 
-  iconMaterial: {fileID: 0}
-  itemType: 1
-  toolType: 1
-  description: 
-  actionHint: 
+  itemName: Eisenaxt
+  iconMaterial: {fileID: 2100000, guid: ba34be6c60edc6b40a390a73326822f6, type: 2}
+  itemType: 2
+  toolType: 2
+  description: Robuste Axt aus Eisen zum Fällen von Bäumen.
+  actionHint: Press O to Drop
   effect: 0
   effectValue: 0
   value: 0
-  maxStack: 0
-  isCraftable: 0
-  craftingCategory: 0
+  maxStack: 1
+  isCraftable: 1
+  craftingCategory: 2
   dropPrefab: {fileID: 5574056434682280140, guid: aa8e47ad3bdbd4443880fd239cbc224e, type: 3}
   buildingDefinition: {fileID: 0}
