@@ -13,21 +13,47 @@ public class PlayerEquipment : MonoBehaviour
     [Header("🔧 Zu aktivierende Modelle je nach Item")]
     public List<ToolEntry> tools = new();
 
+    private HotbarUI subscribedHotbar;
+
+    private void OnEnable()
+    {
+        TrySubscribeToHotbar();
+    }
+
     private void Start()
     {
+        TrySubscribeToHotbar();
         SetActiveTool(null);
     }
 
     private void Update()
     {
-        for (int i = 0; i < 8; i++)
-        {
-            if (Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1 + i)))
-            {
-                TryEquipItemAtIndex(i);
-                break;
-            }
-        }
+        TrySubscribeToHotbar();
+    }
+
+    private void OnDisable()
+    {
+        UnsubscribeFromHotbar();
+    }
+
+    private void TrySubscribeToHotbar()
+    {
+        var hotbar = HotbarUI.Instance;
+        if (hotbar == null || hotbar == subscribedHotbar)
+            return;
+
+        UnsubscribeFromHotbar();
+        subscribedHotbar = hotbar;
+        subscribedHotbar.OnSelectedSlotChanged += TryEquipItemAtIndex;
+    }
+
+    private void UnsubscribeFromHotbar()
+    {
+        if (subscribedHotbar == null)
+            return;
+
+        subscribedHotbar.OnSelectedSlotChanged -= TryEquipItemAtIndex;
+        subscribedHotbar = null;
     }
 
     private void TryEquipItemAtIndex(int index)
