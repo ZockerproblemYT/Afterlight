@@ -70,7 +70,7 @@ namespace Afterlight.Player
                 return false;
             }
 
-            if (playerInput == null || playerCamera == null)
+            if (playerInput == null || playerCamera == null || audioListener == null)
             {
                 error = $"PlayerContext on '{name}' has incomplete owner presentation references.";
                 return false;

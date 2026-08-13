@@ -19,7 +19,7 @@ namespace Afterlight.Networking
         [Header("FishNet composition root")]
         [SerializeField] private NetworkManager networkManager;
         [SerializeField] private NetworkObject playerPrefab;
-        [SerializeField] private Transform[] playerSpawnPoints = Array.Empty<Transform>();
+        [SerializeField] private PlayerSpawnPoint[] playerSpawnPoints = Array.Empty<PlayerSpawnPoint>();
         [SerializeField] private bool startAutomatically = true;
 
         private readonly Dictionary<int, NetworkObject> players = new();
@@ -165,8 +165,8 @@ namespace Afterlight.Networking
             if (!authenticated || players.ContainsKey(connection.ClientId))
                 return;
 
-            Transform spawnPoint = GetNextSpawnPoint();
-            NetworkObject player = Instantiate(playerPrefab, spawnPoint.position, spawnPoint.rotation);
+            Pose spawnPose = GetNextSpawnPose();
+            NetworkObject player = Instantiate(playerPrefab, spawnPose.position, spawnPose.rotation);
             networkManager.ServerManager.Spawn(player, connection);
             players.Add(connection.ClientId, player);
         }
@@ -180,14 +180,14 @@ namespace Afterlight.Networking
             networkManager.ServerManager.Despawn(player);
         }
 
-        private Transform GetNextSpawnPoint()
+        private Pose GetNextSpawnPose()
         {
             if (playerSpawnPoints.Length == 0)
-                return transform;
+                return new Pose(transform.position, transform.rotation);
 
-            Transform result = playerSpawnPoints[nextSpawnPoint % playerSpawnPoints.Length];
+            PlayerSpawnPoint result = playerSpawnPoints[nextSpawnPoint % playerSpawnPoints.Length];
             nextSpawnPoint++;
-            return result != null ? result : transform;
+            return result != null ? result.GetPose() : new Pose(transform.position, transform.rotation);
         }
 
         private bool FailStartup(string endpoint)
