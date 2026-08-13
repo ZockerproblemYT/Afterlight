@@ -21,6 +21,15 @@ namespace Afterlight.Networking
         /// <summary>Zero means no product capacity has been selected yet; production servers must set a profiled value.</summary>
         public int MaxPlayers { get; private set; }
 
+        public bool RunsServer() => RunMode.RunsServer();
+        public bool RunsClient() => RunMode.RunsClient();
+
+        /// <summary>Headless Unity server builds never start a local FishNet client.</summary>
+        public void ForceDedicatedServer()
+        {
+            RunMode = NetworkRunMode.DedicatedServer;
+        }
+
         public static bool TryParse(IReadOnlyList<string> arguments, out ServerConfiguration configuration, out string error)
         {
             configuration = new ServerConfiguration();
