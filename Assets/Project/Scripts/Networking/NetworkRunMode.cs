@@ -7,16 +7,16 @@ namespace Afterlight.Networking
     public enum NetworkRunMode
     {
         Client,
-        Host,
+        LocalHost,
         DedicatedServer
     }
 
     public static class NetworkRunModeExtensions
     {
         public static bool RunsServer(this NetworkRunMode mode) =>
-            mode == NetworkRunMode.Host || mode == NetworkRunMode.DedicatedServer;
+            mode == NetworkRunMode.LocalHost || mode == NetworkRunMode.DedicatedServer;
 
         public static bool RunsClient(this NetworkRunMode mode) =>
-            mode == NetworkRunMode.Client || mode == NetworkRunMode.Host;
+            mode == NetworkRunMode.Client || mode == NetworkRunMode.LocalHost;
     }
 }

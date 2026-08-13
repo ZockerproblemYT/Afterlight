@@ -11,6 +11,11 @@ Entscheidung: **FishNet**, server-authoritativ, ein Gameplay-Server für Hosted,
 > offiziellen Dokumentationen von [NGO](https://docs-multiplayer.unity3d.com/netcode/current/about/) und
 > [Mirror](https://mirror-networking.gitbook.io/docs/).
 
+Die Verifikation wurde am 13. August 2026 erneut versucht und ist weiterhin blockiert: Recherchewerkzeug
+HTTP 401, GitHub API und Git-Tags HTTP 403. FishNet ist deshalb weiterhin **nicht installiert**; insbesondere
+ist `4.7.2R` nicht verifiziert und wurde nicht blind in das Manifest geschrieben. Der implementierte Stand
+des Player-Kontexts und seine verbleibenden Grenzen sind in [`PLAYER_CONTEXT.md`](PLAYER_CONTEXT.md) erfasst.
+
 ## 1. Verifizierter Ist-Stand
 
 Das Projekt verwendet Unity `6000.2.10f1`, Input System `1.14.2` und enthält 51 eigene Runtime-/UI-Skripte.
@@ -168,6 +173,11 @@ Definition-Keys statt Asset-Referenzen.
   Intent/Prediction gehört dem Client; Inventory, Stats, Equipment und Welt bleiben Server Authority.
 - `PlayerContext` wird explizit an UI/Interactor/Equipment injiziert und enthält lokale Presentation,
   Connection und read-only View Models. Keine `FindPlayerInventory()`- oder `Camera.main`-Semantik.
+
+Implementierungsstand: Ein erster frameworkfreier `PlayerContext` grenzt Owner-Input/-Kamera von
+Server-Authority ab. `PlayerController` und `PlayerInteractor` verwenden dessen explizite Referenzen;
+`PlayerStats` tickt nur mit gesetzter Server-Authority. Die übrigen UI-/Feature-Lookups sind noch nicht
+migriert und FishNet-Spawning bleibt bis zur verifizierten Paketinstallation blockiert.
 
 ### Identitäten und Nachrichtenregeln
 

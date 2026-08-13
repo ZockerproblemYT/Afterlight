@@ -110101,6 +110101,7 @@ GameObject:
   - component: {fileID: 1616206756}
   - component: {fileID: 1616206758}
   - component: {fileID: 1616206759}
+  - component: {fileID: 1616206760}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -110478,6 +110479,27 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   cameraTransform: {fileID: 330585546}
+--- !u!114 &1616206760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1616206750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9db61770e55d42e19a93f2810f23408d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Afterlight.Player.PlayerContext
+  controller: {fileID: 1616206756}
+  stats: {fileID: 1616206752}
+  inventory: {fileID: 259877723}
+  equipment: {fileID: 1616206758}
+  interactor: {fileID: 1616206759}
+  playerInput: {fileID: 1616206757}
+  playerCamera: {fileID: 330585545}
+  audioListener: {fileID: 330585544}
+  startAsLocalStandalonePlayer: 1
 --- !u!1 &1618252663
 GameObject:
   m_ObjectHideFlags: 0
