@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Afterlight.Player;
 
 public class PlayerInteractor : MonoBehaviour
 {
@@ -11,20 +12,29 @@ public class PlayerInteractor : MonoBehaviour
 
     private IInteractable currentTarget;
     private readonly List<InteractionOption> currentOptions = new();
-    private Camera cam;
+    private PlayerContext playerContext;
     private GameObject lastHitObject;
 
     private void Start()
     {
-        cam = Camera.main;
-        if (cameraTransform == null)
-            cameraTransform = cam.transform;
+        playerContext = GetComponent<PlayerContext>();
+        if (cameraTransform == null && playerContext != null)
+            cameraTransform = playerContext.ViewTransform;
+
+        if (playerContext == null || cameraTransform == null)
+        {
+            Debug.LogError("PlayerInteractor requires its PlayerContext and an explicit view transform.", this);
+            enabled = false;
+            return;
+        }
 
         Debug.Log("🎮 PlayerInteractor initialisiert (Input kommt über PlayerController).");
     }
 
     private void Update()
     {
+        if (!playerContext.IsConfigured || !playerContext.IsLocalOwner)
+            return;
         if (UIInteractionManager.Instance?.IsOpen == true)
         {
             if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Tab))

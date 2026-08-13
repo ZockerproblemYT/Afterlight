@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Afterlight.Player;
 
 [RequireComponent(typeof(PlayerInput))]
 [RequireComponent(typeof(Rigidbody))]
@@ -48,6 +49,8 @@ public class PlayerController : MonoBehaviour
     private UIInteractionManager uiManager; // 🔹 Neue Referenz
     private Inventory inventory;
     private PlayerEquipment equipment;
+    private PlayerInteractor interactor;
+    private PlayerContext playerContext;
     private readonly RaycastHit[] toolHitBuffer = new RaycastHit[16];
     private readonly Collider[] nearbyResourceBuffer = new Collider[32];
 
@@ -57,18 +60,22 @@ public class PlayerController : MonoBehaviour
         capsule = GetComponent<CapsuleCollider>();
         animator = GetComponentInChildren<Animator>();
         uiManager = UIInteractionManager.Instance;
-        inventory = Inventory.FindPlayerInventory();
-        equipment = GetComponent<PlayerEquipment>();
+        playerContext = GetComponent<PlayerContext>();
+        if (playerContext == null)
+        {
+            Debug.LogError("PlayerController requires an explicit PlayerContext.", this);
+            enabled = false;
+            return;
+        }
 
-        if (equipment == null)
-            equipment = GetComponentInChildren<PlayerEquipment>();
-
-        if (cameraTransform == null && Camera.main != null)
-            cameraTransform = Camera.main.transform;
+        inventory = playerContext.Inventory;
+        equipment = playerContext.Equipment;
+        interactor = playerContext.Interactor;
+        cameraTransform ??= playerContext.ViewTransform;
 
         if (cameraTransform == null)
         {
-            Debug.LogError("❌ PlayerController benötigt eine Kamera-Referenz oder eine MainCamera im Scene-Tag.");
+            Debug.LogError("❌ PlayerController benötigt die Kamera-Referenz seines PlayerContext.");
             enabled = false;
             return;
         }
@@ -86,19 +93,19 @@ public class PlayerController : MonoBehaviour
     // --- INPUT EVENTS ---
     public void OnMove(InputAction.CallbackContext context)
     {
-        if (IsUIBlocked()) return;
+        if (!CanReadInput() || IsUIBlocked()) return;
         moveInput = context.ReadValue<Vector2>();
     }
 
     public void OnLook(InputAction.CallbackContext context)
     {
-        if (IsUIBlocked()) return;
+        if (!CanReadInput() || IsUIBlocked()) return;
         lookInput = context.ReadValue<Vector2>();
     }
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (IsUIBlocked()) return;
+        if (!CanReadInput() || IsUIBlocked()) return;
 
         if (context.performed && isGrounded)
         {
@@ -114,7 +121,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnCrouch(InputAction.CallbackContext context)
     {
-        if (IsUIBlocked()) return;
+        if (!CanReadInput() || IsUIBlocked()) return;
 
         if (context.performed)
         {
@@ -126,7 +133,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnSprint(InputAction.CallbackContext context)
     {
-        if (IsUIBlocked()) return;
+        if (!CanReadInput() || IsUIBlocked()) return;
 
         if (context.performed)
             isSprinting = true;
@@ -136,7 +143,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnGather(InputAction.CallbackContext context)
     {
-        if (IsUIBlocked()) return;
+        if (!CanReadInput() || IsUIBlocked()) return;
 
         if (context.performed)
         {
@@ -155,7 +162,7 @@ public class PlayerController : MonoBehaviour
     // --- HAND PICKUP ---
     public void OnPickUp(InputAction.CallbackContext context)
     {
-        if (IsUIBlocked()) return;
+        if (!CanReadInput() || IsUIBlocked()) return;
 
         if (context.performed)
         {
@@ -173,11 +180,10 @@ public class PlayerController : MonoBehaviour
 
     public void OnInteract(InputAction.CallbackContext context)
     {
-        if (IsUIBlocked()) return;
+        if (!CanReadInput() || IsUIBlocked()) return;
 
         if (context.performed)
         {
-            var interactor = GetComponent<PlayerInteractor>();
             if (interactor != null)
             {
                 Debug.Log("🟢 Interact gedrückt – leite an PlayerInteractor weiter");
@@ -188,11 +194,10 @@ public class PlayerController : MonoBehaviour
 
     public void OnAlternate(InputAction.CallbackContext context)
     {
-        if (IsUIBlocked()) return;
+        if (!CanReadInput() || IsUIBlocked()) return;
 
         if (context.performed)
         {
-            var interactor = GetComponent<PlayerInteractor>();
             if (interactor != null)
             {
                 Debug.Log("🟡 Alternate gedrückt – leite an PlayerInteractor weiter");
@@ -203,6 +208,7 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (!CanReadInput()) return;
         // --- Eingaben komplett blockieren, wenn UI offen ---
         if (IsUIBlocked())
         {
@@ -239,12 +245,6 @@ public class PlayerController : MonoBehaviour
     // --- Harvest Logik ---
     private void TryHarvestNearbyResource()
     {
-        if (inventory == null)
-            inventory = Inventory.FindPlayerInventory();
-
-        if (equipment == null)
-            equipment = GetComponent<PlayerEquipment>() ?? GetComponentInChildren<PlayerEquipment>() ?? FindAnyObjectByType<PlayerEquipment>();
-
         if (equipment == null || equipment.GetEquippedItem() == null)
             return;
 
@@ -286,9 +286,6 @@ public class PlayerController : MonoBehaviour
             ResourceNode node = nearbyResourceBuffer[i].GetComponentInParent<ResourceNode>();
             if (node != null && (node.requiredTool == ResourceToolType.Hand || node.requiredTool == ResourceToolType.Any))
             {
-                if (inventory == null)
-                    inventory = Inventory.FindPlayerInventory();
-
                 node.InteractByPlayer(inventory);
                 return; // Nur einen Node gleichzeitig ernten
             }
@@ -298,6 +295,7 @@ public class PlayerController : MonoBehaviour
     // --- MOVEMENT ---
     private void FixedUpdate()
     {
+        if (!CanReadInput()) return;
         if (IsUIBlocked())
         {
             StopHorizontalMovement();
@@ -327,6 +325,7 @@ public class PlayerController : MonoBehaviour
     // --- CAMERA ROTATION ---
     private void LateUpdate()
     {
+        if (!CanReadInput()) return;
         if (IsUIBlocked()) return;
 
         float yaw = lookInput.x * lookSensitivity;
@@ -382,4 +381,6 @@ public class PlayerController : MonoBehaviour
 
         return panelOpen || cursorUIOpen;
     }
+
+    private bool CanReadInput() => playerContext != null && playerContext.IsConfigured && playerContext.IsLocalOwner;
 }

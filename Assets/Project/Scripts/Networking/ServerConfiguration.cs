@@ -49,12 +49,12 @@ namespace Afterlight.Networking
                         hasExplicitRunMode = true;
                         break;
                     case "--host":
-                        if (hasExplicitRunMode && configuration.RunMode != NetworkRunMode.Host)
+                        if (hasExplicitRunMode && configuration.RunMode != NetworkRunMode.LocalHost)
                         {
                             error = "Options '--server' and '--host' are mutually exclusive.";
                             return false;
                         }
-                        configuration.RunMode = NetworkRunMode.Host;
+                        configuration.RunMode = NetworkRunMode.LocalHost;
                         hasExplicitRunMode = true;
                         break;
                     case "--address":

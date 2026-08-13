@@ -1,7 +1,9 @@
 using UnityEngine;
+using Afterlight.Player;
 
 public class PlayerStats : MonoBehaviour
 {
+    private PlayerContext playerContext;
     [Header("Health")]
     public float maxHealth = 100f;
     public float currentHealth;
@@ -21,6 +23,11 @@ public class PlayerStats : MonoBehaviour
     // Property für Zugriff durch andere Systeme (z. B. BuildingManager)
     public float CurrentWeight => currentWeight;
 
+    void Awake()
+    {
+        playerContext = GetComponent<PlayerContext>();
+    }
+
     void Start()
     {
         currentHealth = maxHealth;
@@ -28,6 +35,9 @@ public class PlayerStats : MonoBehaviour
 
     void Update()
     {
+        if (playerContext == null || !playerContext.IsConfigured || !playerContext.HasServerAuthority)
+            return;
+
         UpdateSurvival();
         ClampValues();
     }
